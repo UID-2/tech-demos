@@ -1,14 +1,17 @@
 {
   "proposed": [],
-  "approved": [
+  "approved": [],
+  "built": [
     {
       "id": "2130316384693547288",
       "title": "AmphionLive — open-source full-duplex voice agent",
       "url": "https://x.com/realamphion/status/2130316384693547288",
       "date": "2026-12-09",
-      "approved_date": "2026-12-09"
+      "approved_date": "2026-12-09",
+      "built_date": "2026-12-09",
+      "app": "apps/amphion-barge-in",
+      "pr": "https://github.com/UID-2/tech-demos/pull/1"
     }
   ],
-  "built": [],
   "skipped": []
 }
