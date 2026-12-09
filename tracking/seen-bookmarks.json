@@ -1,1 +1,13 @@
-{"proposed": [], "approved": [], "built": [], "skipped": []}
+{
+  "proposed": [
+    {
+      "id": "2130316384693547288",
+      "title": "AmphionLive — open-source full-duplex voice agent",
+      "url": "https://x.com/realamphion/status/2130316384693547288",
+      "date": "2026-12-09"
+    }
+  ],
+  "approved": [],
+  "built": [],
+  "skipped": []
+}
