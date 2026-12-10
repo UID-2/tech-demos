@@ -1,14 +1,6 @@
 {
   "proposed": [],
-  "approved": [
-    {
-      "id": "2130697851332370751",
-      "title": "Mentha — Mintlify's agent-proof React design system (@mintlify/mentha)",
-      "url": "https://x.com/pqoqubbw/status/2130697851332370751",
-      "date": "2026-12-10",
-      "approved_date": "2026-12-10"
-    }
-  ],
+  "approved": [],
   "built": [
     {
       "id": "2130316384693547288",
@@ -21,5 +13,15 @@
       "pr": "https://github.com/UID-2/tech-demos/pull/1"
     }
   ],
-  "skipped": []
+  "skipped": [
+    {
+      "id": "2130697851332370751",
+      "title": "Mentha — Mintlify's agent-proof React design system (@mintlify/mentha)",
+      "url": "https://x.com/pqoqubbw/status/2130697851332370751",
+      "date": "2026-12-10",
+      "approved_date": "2026-12-10",
+      "skipped_date": "2026-12-10",
+      "reason": "Package is private to Mintlify (npm 404); not buildable. Plan kept at apps/mentha-agent-ui/PLAN.md."
+    }
+  ]
 }
