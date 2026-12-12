@@ -1,0 +1,585 @@
+{
+  "output_text": "Welcome back. Today we are walking through Gemini transcription on Kubernetes. The live model streams interim captions, then firms them into final segments. On the file side, BigQuery stores the word timestamps and the speaker labels. Export the result as Markdown or SRT when the custom word list highlights Gemini. That covers the demo. Thanks for listening.",
+  "steps": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "Welcome back. Today we are walking through Gemini transcription on Kubernetes. The live model streams interim captions, then firms them into final segments. On the file side, BigQuery stores the word timestamps and the speaker labels. Export the result as Markdown or SRT when the custom word list highlights Gemini. That covers the demo. Thanks for listening.",
+          "annotations": [
+            {
+              "type": "word_info",
+              "text": "Welcome",
+              "start_offset": "0.4s",
+              "end_offset": "0.851s",
+              "speaker": "spk_1",
+              "language_code": "en-US",
+              "start_index": 0,
+              "end_index": 7
+            },
+            {
+              "type": "word_info",
+              "text": "back.",
+              "start_offset": "0.95s",
+              "end_offset": "1.401s",
+              "speaker": "spk_1",
+              "language_code": "en-US",
+              "start_index": 8,
+              "end_index": 13
+            },
+            {
+              "type": "word_info",
+              "text": "Today",
+              "start_offset": "1.5s",
+              "end_offset": "1.951s",
+              "speaker": "spk_1",
+              "language_code": "en-US",
+              "start_index": 14,
+              "end_index": 19
+            },
+            {
+              "type": "word_info",
+              "text": "we",
+              "start_offset": "2.05s",
+              "end_offset": "2.501s",
+              "speaker": "spk_1",
+              "language_code": "en-US",
+              "start_index": 20,
+              "end_index": 22
+            },
+            {
+              "type": "word_info",
+              "text": "are",
+              "start_offset": "2.6s",
+              "end_offset": "3.051s",
+              "speaker": "spk_1",
+              "language_code": "en-US",
+              "start_index": 23,
+              "end_index": 26
+            },
+            {
+              "type": "word_info",
+              "text": "walking",
+              "start_offset": "3.15s",
+              "end_offset": "3.601s",
+              "speaker": "spk_1",
+              "language_code": "en-US",
+              "start_index": 27,
+              "end_index": 34
+            },
+            {
+              "type": "word_info",
+              "text": "through",
+              "start_offset": "3.7s",
+              "end_offset": "4.151s",
+              "speaker": "spk_1",
+              "language_code": "en-US",
+              "start_index": 35,
+              "end_index": 42
+            },
+            {
+              "type": "word_info",
+              "text": "Gemini",
+              "start_offset": "4.25s",
+              "end_offset": "4.701s",
+              "speaker": "spk_1",
+              "language_code": "en-US",
+              "start_index": 43,
+              "end_index": 49
+            },
+            {
+              "type": "word_info",
+              "text": "transcription",
+              "start_offset": "4.8s",
+              "end_offset": "5.251s",
+              "speaker": "spk_1",
+              "language_code": "en-US",
+              "start_index": 50,
+              "end_index": 63
+            },
+            {
+              "type": "word_info",
+              "text": "on",
+              "start_offset": "5.35s",
+              "end_offset": "5.801s",
+              "speaker": "spk_1",
+              "language_code": "en-US",
+              "start_index": 64,
+              "end_index": 66
+            },
+            {
+              "type": "word_info",
+              "text": "Kubernetes.",
+              "start_offset": "5.9s",
+              "end_offset": "6.351s",
+              "speaker": "spk_1",
+              "language_code": "en-US",
+              "start_index": 67,
+              "end_index": 78
+            },
+            {
+              "type": "word_info",
+              "text": "The",
+              "start_offset": "7.2s",
+              "end_offset": "7.651s",
+              "speaker": "spk_2",
+              "language_code": "en-US",
+              "start_index": 79,
+              "end_index": 82
+            },
+            {
+              "type": "word_info",
+              "text": "live",
+              "start_offset": "7.75s",
+              "end_offset": "8.201s",
+              "speaker": "spk_2",
+              "language_code": "en-US",
+              "start_index": 83,
+              "end_index": 87
+            },
+            {
+              "type": "word_info",
+              "text": "model",
+              "start_offset": "8.3s",
+              "end_offset": "8.751s",
+              "speaker": "spk_2",
+              "language_code": "en-US",
+              "start_index": 88,
+              "end_index": 93
+            },
+            {
+              "type": "word_info",
+              "text": "streams",
+              "start_offset": "8.85s",
+              "end_offset": "9.301s",
+              "speaker": "spk_2",
+              "language_code": "en-US",
+              "start_index": 94,
+              "end_index": 101
+            },
+            {
+              "type": "word_info",
+              "text": "interim",
+              "start_offset": "9.4s",
+              "end_offset": "9.851s",
+              "speaker": "spk_2",
+              "language_code": "en-US",
+              "start_index": 102,
+              "end_index": 109
+            },
+            {
+              "type": "word_info",
+              "text": "captions,",
+              "start_offset": "9.95s",
+              "end_offset": "10.401s",
+              "speaker": "spk_2",
+              "language_code": "en-US",
+              "start_index": 110,
+              "end_index": 119
+            },
+            {
+              "type": "word_info",
+              "text": "then",
+              "start_offset": "10.5s",
+              "end_offset": "10.951s",
+              "speaker": "spk_2",
+              "language_code": "en-US",
+              "start_index": 120,
+              "end_index": 124
+            },
+            {
+              "type": "word_info",
+              "text": "firms",
+              "start_offset": "11.05s",
+              "end_offset": "11.501s",
+              "speaker": "spk_2",
+              "language_code": "en-US",
+              "start_index": 125,
+              "end_index": 130
+            },
+            {
+              "type": "word_info",
+              "text": "them",
+              "start_offset": "11.6s",
+              "end_offset": "12.051s",
+              "speaker": "spk_2",
+              "language_code": "en-US",
+              "start_index": 131,
+              "end_index": 135
+            },
+            {
+              "type": "word_info",
+              "text": "into",
+              "start_offset": "12.15s",
+              "end_offset": "12.601s",
+              "speaker": "spk_2",
+              "language_code": "en-US",
+              "start_index": 136,
+              "end_index": 140
+            },
+            {
+              "type": "word_info",
+              "text": "final",
+              "start_offset": "12.7s",
+              "end_offset": "13.151s",
+              "speaker": "spk_2",
+              "language_code": "en-US",
+              "start_index": 141,
+              "end_index": 146
+            },
+            {
+              "type": "word_info",
+              "text": "segments.",
+              "start_offset": "13.25s",
+              "end_offset": "13.701s",
+              "speaker": "spk_2",
+              "language_code": "en-US",
+              "start_index": 147,
+              "end_index": 156
+            },
+            {
+              "type": "word_info",
+              "text": "On",
+              "start_offset": "14.5s",
+              "end_offset": "14.951s",
+              "speaker": "spk_3",
+              "language_code": "en-US",
+              "start_index": 157,
+              "end_index": 159
+            },
+            {
+              "type": "word_info",
+              "text": "the",
+              "start_offset": "15.05s",
+              "end_offset": "15.501s",
+              "speaker": "spk_3",
+              "language_code": "en-US",
+              "start_index": 160,
+              "end_index": 163
+            },
+            {
+              "type": "word_info",
+              "text": "file",
+              "start_offset": "15.6s",
+              "end_offset": "16.051s",
+              "speaker": "spk_3",
+              "language_code": "en-US",
+              "start_index": 164,
+              "end_index": 168
+            },
+            {
+              "type": "word_info",
+              "text": "side,",
+              "start_offset": "16.15s",
+              "end_offset": "16.601s",
+              "speaker": "spk_3",
+              "language_code": "en-US",
+              "start_index": 169,
+              "end_index": 174
+            },
+            {
+              "type": "word_info",
+              "text": "BigQuery",
+              "start_offset": "16.7s",
+              "end_offset": "17.151s",
+              "speaker": "spk_3",
+              "language_code": "en-US",
+              "start_index": 175,
+              "end_index": 183
+            },
+            {
+              "type": "word_info",
+              "text": "stores",
+              "start_offset": "17.25s",
+              "end_offset": "17.701s",
+              "speaker": "spk_3",
+              "language_code": "en-US",
+              "start_index": 184,
+              "end_index": 190
+            },
+            {
+              "type": "word_info",
+              "text": "the",
+              "start_offset": "17.8s",
+              "end_offset": "18.251s",
+              "speaker": "spk_3",
+              "language_code": "en-US",
+              "start_index": 191,
+              "end_index": 194
+            },
+            {
+              "type": "word_info",
+              "text": "word",
+              "start_offset": "18.35s",
+              "end_offset": "18.801s",
+              "speaker": "spk_3",
+              "language_code": "en-US",
+              "start_index": 195,
+              "end_index": 199
+            },
+            {
+              "type": "word_info",
+              "text": "timestamps",
+              "start_offset": "18.9s",
+              "end_offset": "19.351s",
+              "speaker": "spk_3",
+              "language_code": "en-US",
+              "start_index": 200,
+              "end_index": 210
+            },
+            {
+              "type": "word_info",
+              "text": "and",
+              "start_offset": "19.45s",
+              "end_offset": "19.901s",
+              "speaker": "spk_3",
+              "language_code": "en-US",
+              "start_index": 211,
+              "end_index": 214
+            },
+            {
+              "type": "word_info",
+              "text": "the",
+              "start_offset": "20s",
+              "end_offset": "20.451s",
+              "speaker": "spk_3",
+              "language_code": "en-US",
+              "start_index": 215,
+              "end_index": 218
+            },
+            {
+              "type": "word_info",
+              "text": "speaker",
+              "start_offset": "20.55s",
+              "end_offset": "21.001s",
+              "speaker": "spk_3",
+              "language_code": "en-US",
+              "start_index": 219,
+              "end_index": 226
+            },
+            {
+              "type": "word_info",
+              "text": "labels.",
+              "start_offset": "21.1s",
+              "end_offset": "21.551s",
+              "speaker": "spk_3",
+              "language_code": "en-US",
+              "start_index": 227,
+              "end_index": 234
+            },
+            {
+              "type": "word_info",
+              "text": "Export",
+              "start_offset": "22.4s",
+              "end_offset": "22.851s",
+              "speaker": "spk_1",
+              "language_code": "en-US",
+              "start_index": 235,
+              "end_index": 241
+            },
+            {
+              "type": "word_info",
+              "text": "the",
+              "start_offset": "22.95s",
+              "end_offset": "23.401s",
+              "speaker": "spk_1",
+              "language_code": "en-US",
+              "start_index": 242,
+              "end_index": 245
+            },
+            {
+              "type": "word_info",
+              "text": "result",
+              "start_offset": "23.5s",
+              "end_offset": "23.951s",
+              "speaker": "spk_1",
+              "language_code": "en-US",
+              "start_index": 246,
+              "end_index": 252
+            },
+            {
+              "type": "word_info",
+              "text": "as",
+              "start_offset": "24.05s",
+              "end_offset": "24.501s",
+              "speaker": "spk_1",
+              "language_code": "en-US",
+              "start_index": 253,
+              "end_index": 255
+            },
+            {
+              "type": "word_info",
+              "text": "Markdown",
+              "start_offset": "24.6s",
+              "end_offset": "25.051s",
+              "speaker": "spk_1",
+              "language_code": "en-US",
+              "start_index": 256,
+              "end_index": 264
+            },
+            {
+              "type": "word_info",
+              "text": "or",
+              "start_offset": "25.15s",
+              "end_offset": "25.601s",
+              "speaker": "spk_1",
+              "language_code": "en-US",
+              "start_index": 265,
+              "end_index": 267
+            },
+            {
+              "type": "word_info",
+              "text": "SRT",
+              "start_offset": "25.7s",
+              "end_offset": "26.151s",
+              "speaker": "spk_1",
+              "language_code": "en-US",
+              "start_index": 268,
+              "end_index": 271
+            },
+            {
+              "type": "word_info",
+              "text": "when",
+              "start_offset": "26.25s",
+              "end_offset": "26.701s",
+              "speaker": "spk_1",
+              "language_code": "en-US",
+              "start_index": 272,
+              "end_index": 276
+            },
+            {
+              "type": "word_info",
+              "text": "the",
+              "start_offset": "26.8s",
+              "end_offset": "27.251s",
+              "speaker": "spk_1",
+              "language_code": "en-US",
+              "start_index": 277,
+              "end_index": 280
+            },
+            {
+              "type": "word_info",
+              "text": "custom",
+              "start_offset": "27.35s",
+              "end_offset": "27.801s",
+              "speaker": "spk_1",
+              "language_code": "en-US",
+              "start_index": 281,
+              "end_index": 287
+            },
+            {
+              "type": "word_info",
+              "text": "word",
+              "start_offset": "27.9s",
+              "end_offset": "28.351s",
+              "speaker": "spk_1",
+              "language_code": "en-US",
+              "start_index": 288,
+              "end_index": 292
+            },
+            {
+              "type": "word_info",
+              "text": "list",
+              "start_offset": "28.45s",
+              "end_offset": "28.901s",
+              "speaker": "spk_1",
+              "language_code": "en-US",
+              "start_index": 293,
+              "end_index": 297
+            },
+            {
+              "type": "word_info",
+              "text": "highlights",
+              "start_offset": "29s",
+              "end_offset": "29.451s",
+              "speaker": "spk_1",
+              "language_code": "en-US",
+              "start_index": 298,
+              "end_index": 308
+            },
+            {
+              "type": "word_info",
+              "text": "Gemini.",
+              "start_offset": "29.55s",
+              "end_offset": "30.001s",
+              "speaker": "spk_1",
+              "language_code": "en-US",
+              "start_index": 309,
+              "end_index": 316
+            },
+            {
+              "type": "word_info",
+              "text": "That",
+              "start_offset": "30.9s",
+              "end_offset": "31.351s",
+              "speaker": "spk_2",
+              "language_code": "en-US",
+              "start_index": 317,
+              "end_index": 321
+            },
+            {
+              "type": "word_info",
+              "text": "covers",
+              "start_offset": "31.45s",
+              "end_offset": "31.901s",
+              "speaker": "spk_2",
+              "language_code": "en-US",
+              "start_index": 322,
+              "end_index": 328
+            },
+            {
+              "type": "word_info",
+              "text": "the",
+              "start_offset": "32s",
+              "end_offset": "32.451s",
+              "speaker": "spk_2",
+              "language_code": "en-US",
+              "start_index": 329,
+              "end_index": 332
+            },
+            {
+              "type": "word_info",
+              "text": "demo.",
+              "start_offset": "32.55s",
+              "end_offset": "33.001s",
+              "speaker": "spk_2",
+              "language_code": "en-US",
+              "start_index": 333,
+              "end_index": 338
+            },
+            {
+              "type": "word_info",
+              "text": "Thanks",
+              "start_offset": "33.1s",
+              "end_offset": "33.551s",
+              "speaker": "spk_2",
+              "language_code": "en-US",
+              "start_index": 339,
+              "end_index": 345
+            },
+            {
+              "type": "word_info",
+              "text": "for",
+              "start_offset": "33.65s",
+              "end_offset": "34.101s",
+              "speaker": "spk_2",
+              "language_code": "en-US",
+              "start_index": 346,
+              "end_index": 349
+            },
+            {
+              "type": "word_info",
+              "text": "listening.",
+              "start_offset": "34.2s",
+              "end_offset": "34.651s",
+              "speaker": "spk_2",
+              "language_code": "en-US",
+              "start_index": 350,
+              "end_index": 360
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
