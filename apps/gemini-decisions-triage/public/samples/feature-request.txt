@@ -1,0 +1,1 @@
+Could you add a dark mode and keyboard shortcuts to the export dialog? Our team exports the weekly report every morning, and the current dialog is slow when the sheet is large. This is a feature request, not a bug.
