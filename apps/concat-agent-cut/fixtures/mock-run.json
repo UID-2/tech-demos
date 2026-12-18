@@ -1,0 +1,1305 @@
+{
+  "source": "recorded from Concat 0.2.14",
+  "originalDuration": 12,
+  "outputDuration": 8.375,
+  "request": "trim the dead air, add captions and a title card",
+  "silences": [
+    {
+      "start": 2.751,
+      "end": 4.471
+    },
+    {
+      "start": 6.953,
+      "end": 8.859
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.4,
+      "end": 2.6,
+      "text": "First burst of the sample."
+    },
+    {
+      "start": 4.6,
+      "end": 6.8,
+      "text": "Second burst after the gap."
+    },
+    {
+      "start": 9,
+      "end": 11.6,
+      "text": "Third burst, then the end."
+    }
+  ],
+  "probe": {
+    "width": 640,
+    "height": 360,
+    "rateNum": 24,
+    "rateDen": 1,
+    "duration": 12
+  },
+  "calls": [
+    {
+      "tool": "concat_version",
+      "ok": true,
+      "summary": "Concat 0.2.14 mcp.mode=headless",
+      "data": {
+        "apiVersion": "0.2",
+        "capabilities": [
+          "events",
+          "captions",
+          "models",
+          "speech",
+          "mcp"
+        ],
+        "concat": "0.2.14",
+        "dirs": {
+          "config": "/home/ubuntu/.config/app.concat.editor",
+          "data": "/home/ubuntu/.local/share/app.concat.editor"
+        },
+        "mcp": {
+          "mode": "headless",
+          "writesUnder": [
+            "/home/ubuntu/.concat-agent-cut"
+          ]
+        }
+      }
+    },
+    {
+      "tool": "project_create",
+      "ok": true,
+      "summary": "ok",
+      "data": {
+        "canRedo": false,
+        "canUndo": false,
+        "media": [],
+        "project": {
+          "fps": 24,
+          "height": 360,
+          "name": "edit",
+          "width": 640
+        },
+        "timeline": {
+          "clips": [],
+          "duration": 0,
+          "id": "tl1",
+          "name": "Timeline 1",
+          "tracks": [
+            {
+              "id": "t5",
+              "index": 0
+            },
+            {
+              "id": "t4",
+              "index": 1
+            },
+            {
+              "id": "t3",
+              "index": 2
+            },
+            {
+              "id": "t2",
+              "index": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "media_probe",
+      "ok": true,
+      "summary": "12s 640×360",
+      "data": {
+        "audio": {
+          "channels": 1,
+          "codec": "aac",
+          "index": 1,
+          "language": "und",
+          "sampleRate": 44100,
+          "title": ""
+        },
+        "audioTracks": [
+          {
+            "channels": 1,
+            "codec": "aac",
+            "index": 1,
+            "language": "und",
+            "sampleRate": 44100,
+            "title": ""
+          }
+        ],
+        "duration": 12,
+        "kind": "video",
+        "path": "/home/ubuntu/.concat-agent-cut/smoke/input.mp4",
+        "video": {
+          "codec": "h264",
+          "frameRate": 24,
+          "frameRateFraction": "24/1",
+          "height": 360,
+          "index": 0,
+          "width": 640
+        }
+      }
+    },
+    {
+      "tool": "media_import",
+      "ok": true,
+      "summary": "created m6",
+      "data": {
+        "canRedo": false,
+        "canUndo": true,
+        "createdId": "m6",
+        "media": [
+          {
+            "duration": 12,
+            "hasAudio": true,
+            "height": 360,
+            "id": "m6",
+            "kind": "video",
+            "name": "input.mp4",
+            "path": "/home/ubuntu/.concat-agent-cut/smoke/input.mp4",
+            "width": 640
+          }
+        ],
+        "project": {
+          "fps": 24,
+          "height": 360,
+          "name": "edit",
+          "width": 640
+        },
+        "timeline": {
+          "clips": [],
+          "duration": 0,
+          "id": "tl1",
+          "name": "Timeline 1",
+          "tracks": [
+            {
+              "id": "t5",
+              "index": 0
+            },
+            {
+              "id": "t4",
+              "index": 1
+            },
+            {
+              "id": "t3",
+              "index": 2
+            },
+            {
+              "id": "t2",
+              "index": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "timeline_read",
+      "ok": true,
+      "summary": "0 clips",
+      "data": {
+        "canRedo": false,
+        "canUndo": true,
+        "media": [
+          {
+            "duration": 12,
+            "hasAudio": true,
+            "height": 360,
+            "id": "m6",
+            "kind": "video",
+            "name": "input.mp4",
+            "path": "/home/ubuntu/.concat-agent-cut/smoke/input.mp4",
+            "width": 640
+          }
+        ],
+        "project": {
+          "fps": 24,
+          "height": 360,
+          "name": "edit",
+          "width": 640
+        },
+        "timeline": {
+          "clips": [],
+          "duration": 0,
+          "id": "tl1",
+          "name": "Timeline 1",
+          "tracks": [
+            {
+              "id": "t5",
+              "index": 0
+            },
+            {
+              "id": "t4",
+              "index": 1
+            },
+            {
+              "id": "t3",
+              "index": 2
+            },
+            {
+              "id": "t2",
+              "index": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "clip_add",
+      "ok": true,
+      "summary": "created c7",
+      "data": {
+        "canRedo": false,
+        "canUndo": true,
+        "createdId": "c7",
+        "media": [
+          {
+            "duration": 12,
+            "hasAudio": true,
+            "height": 360,
+            "id": "m6",
+            "kind": "video",
+            "name": "input.mp4",
+            "path": "/home/ubuntu/.concat-agent-cut/smoke/input.mp4",
+            "width": 640
+          }
+        ],
+        "project": {
+          "fps": 24,
+          "height": 360,
+          "name": "edit",
+          "width": 640
+        },
+        "timeline": {
+          "clips": [
+            {
+              "duration": 12,
+              "end": 12,
+              "id": "c7",
+              "kind": "video",
+              "media": "m6",
+              "name": "input.mp4",
+              "sourceStart": 0,
+              "start": 0,
+              "track": "t5"
+            }
+          ],
+          "duration": 12,
+          "id": "tl1",
+          "name": "Timeline 1",
+          "tracks": [
+            {
+              "id": "t5",
+              "index": 0
+            },
+            {
+              "id": "t4",
+              "index": 1
+            },
+            {
+              "id": "t3",
+              "index": 2
+            },
+            {
+              "id": "t2",
+              "index": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "preview_frame",
+      "ok": true,
+      "summary": "frame 640×360",
+      "data": {
+        "height": 360,
+        "path": "/home/ubuntu/.concat-agent-cut/smoke/frames/1.png",
+        "width": 640
+      }
+    },
+    {
+      "tool": "clips_split",
+      "ok": true,
+      "summary": "created c8",
+      "data": {
+        "canRedo": false,
+        "canUndo": true,
+        "createdId": "c8",
+        "media": [
+          {
+            "duration": 12,
+            "hasAudio": true,
+            "height": 360,
+            "id": "m6",
+            "kind": "video",
+            "name": "input.mp4",
+            "path": "/home/ubuntu/.concat-agent-cut/smoke/input.mp4",
+            "width": 640
+          }
+        ],
+        "project": {
+          "fps": 24,
+          "height": 360,
+          "name": "edit",
+          "width": 640
+        },
+        "timeline": {
+          "clips": [
+            {
+              "duration": 8.859,
+              "end": 8.859,
+              "id": "c7",
+              "kind": "video",
+              "media": "m6",
+              "name": "input.mp4",
+              "sourceStart": 0,
+              "start": 0,
+              "track": "t5"
+            },
+            {
+              "duration": 3.141,
+              "end": 12,
+              "id": "c8",
+              "kind": "video",
+              "media": "m6",
+              "name": "input.mp4",
+              "sourceStart": 8.859,
+              "start": 8.859,
+              "track": "t5"
+            }
+          ],
+          "duration": 12,
+          "id": "tl1",
+          "name": "Timeline 1",
+          "tracks": [
+            {
+              "id": "t5",
+              "index": 0
+            },
+            {
+              "id": "t4",
+              "index": 1
+            },
+            {
+              "id": "t3",
+              "index": 2
+            },
+            {
+              "id": "t2",
+              "index": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "clips_split",
+      "ok": true,
+      "summary": "created c9",
+      "data": {
+        "canRedo": false,
+        "canUndo": true,
+        "createdId": "c9",
+        "media": [
+          {
+            "duration": 12,
+            "hasAudio": true,
+            "height": 360,
+            "id": "m6",
+            "kind": "video",
+            "name": "input.mp4",
+            "path": "/home/ubuntu/.concat-agent-cut/smoke/input.mp4",
+            "width": 640
+          }
+        ],
+        "project": {
+          "fps": 24,
+          "height": 360,
+          "name": "edit",
+          "width": 640
+        },
+        "timeline": {
+          "clips": [
+            {
+              "duration": 6.953,
+              "end": 6.953,
+              "id": "c7",
+              "kind": "video",
+              "media": "m6",
+              "name": "input.mp4",
+              "sourceStart": 0,
+              "start": 0,
+              "track": "t5"
+            },
+            {
+              "duration": 1.906,
+              "end": 8.859,
+              "id": "c9",
+              "kind": "video",
+              "media": "m6",
+              "name": "input.mp4",
+              "sourceStart": 6.953,
+              "start": 6.953,
+              "track": "t5"
+            },
+            {
+              "duration": 3.141,
+              "end": 12,
+              "id": "c8",
+              "kind": "video",
+              "media": "m6",
+              "name": "input.mp4",
+              "sourceStart": 8.859,
+              "start": 8.859,
+              "track": "t5"
+            }
+          ],
+          "duration": 12,
+          "id": "tl1",
+          "name": "Timeline 1",
+          "tracks": [
+            {
+              "id": "t5",
+              "index": 0
+            },
+            {
+              "id": "t4",
+              "index": 1
+            },
+            {
+              "id": "t3",
+              "index": 2
+            },
+            {
+              "id": "t2",
+              "index": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "clips_split",
+      "ok": true,
+      "summary": "created c10",
+      "data": {
+        "canRedo": false,
+        "canUndo": true,
+        "createdId": "c10",
+        "media": [
+          {
+            "duration": 12,
+            "hasAudio": true,
+            "height": 360,
+            "id": "m6",
+            "kind": "video",
+            "name": "input.mp4",
+            "path": "/home/ubuntu/.concat-agent-cut/smoke/input.mp4",
+            "width": 640
+          }
+        ],
+        "project": {
+          "fps": 24,
+          "height": 360,
+          "name": "edit",
+          "width": 640
+        },
+        "timeline": {
+          "clips": [
+            {
+              "duration": 4.471,
+              "end": 4.471,
+              "id": "c7",
+              "kind": "video",
+              "media": "m6",
+              "name": "input.mp4",
+              "sourceStart": 0,
+              "start": 0,
+              "track": "t5"
+            },
+            {
+              "duration": 2.482,
+              "end": 6.953,
+              "id": "c10",
+              "kind": "video",
+              "media": "m6",
+              "name": "input.mp4",
+              "sourceStart": 4.471,
+              "start": 4.471,
+              "track": "t5"
+            },
+            {
+              "duration": 1.906,
+              "end": 8.859,
+              "id": "c9",
+              "kind": "video",
+              "media": "m6",
+              "name": "input.mp4",
+              "sourceStart": 6.953,
+              "start": 6.953,
+              "track": "t5"
+            },
+            {
+              "duration": 3.141,
+              "end": 12,
+              "id": "c8",
+              "kind": "video",
+              "media": "m6",
+              "name": "input.mp4",
+              "sourceStart": 8.859,
+              "start": 8.859,
+              "track": "t5"
+            }
+          ],
+          "duration": 12,
+          "id": "tl1",
+          "name": "Timeline 1",
+          "tracks": [
+            {
+              "id": "t5",
+              "index": 0
+            },
+            {
+              "id": "t4",
+              "index": 1
+            },
+            {
+              "id": "t3",
+              "index": 2
+            },
+            {
+              "id": "t2",
+              "index": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "clips_split",
+      "ok": true,
+      "summary": "created c11",
+      "data": {
+        "canRedo": false,
+        "canUndo": true,
+        "createdId": "c11",
+        "media": [
+          {
+            "duration": 12,
+            "hasAudio": true,
+            "height": 360,
+            "id": "m6",
+            "kind": "video",
+            "name": "input.mp4",
+            "path": "/home/ubuntu/.concat-agent-cut/smoke/input.mp4",
+            "width": 640
+          }
+        ],
+        "project": {
+          "fps": 24,
+          "height": 360,
+          "name": "edit",
+          "width": 640
+        },
+        "timeline": {
+          "clips": [
+            {
+              "duration": 2.751,
+              "end": 2.751,
+              "id": "c7",
+              "kind": "video",
+              "media": "m6",
+              "name": "input.mp4",
+              "sourceStart": 0,
+              "start": 0,
+              "track": "t5"
+            },
+            {
+              "duration": 1.72,
+              "end": 4.471,
+              "id": "c11",
+              "kind": "video",
+              "media": "m6",
+              "name": "input.mp4",
+              "sourceStart": 2.751,
+              "start": 2.751,
+              "track": "t5"
+            },
+            {
+              "duration": 2.482,
+              "end": 6.953,
+              "id": "c10",
+              "kind": "video",
+              "media": "m6",
+              "name": "input.mp4",
+              "sourceStart": 4.471,
+              "start": 4.471,
+              "track": "t5"
+            },
+            {
+              "duration": 1.906,
+              "end": 8.859,
+              "id": "c9",
+              "kind": "video",
+              "media": "m6",
+              "name": "input.mp4",
+              "sourceStart": 6.953,
+              "start": 6.953,
+              "track": "t5"
+            },
+            {
+              "duration": 3.141,
+              "end": 12,
+              "id": "c8",
+              "kind": "video",
+              "media": "m6",
+              "name": "input.mp4",
+              "sourceStart": 8.859,
+              "start": 8.859,
+              "track": "t5"
+            }
+          ],
+          "duration": 12,
+          "id": "tl1",
+          "name": "Timeline 1",
+          "tracks": [
+            {
+              "id": "t5",
+              "index": 0
+            },
+            {
+              "id": "t4",
+              "index": 1
+            },
+            {
+              "id": "t3",
+              "index": 2
+            },
+            {
+              "id": "t2",
+              "index": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "timeline_read",
+      "ok": true,
+      "summary": "5 clips",
+      "data": {
+        "canRedo": false,
+        "canUndo": true,
+        "media": [
+          {
+            "duration": 12,
+            "hasAudio": true,
+            "height": 360,
+            "id": "m6",
+            "kind": "video",
+            "name": "input.mp4",
+            "path": "/home/ubuntu/.concat-agent-cut/smoke/input.mp4",
+            "width": 640
+          }
+        ],
+        "project": {
+          "fps": 24,
+          "height": 360,
+          "name": "edit",
+          "width": 640
+        },
+        "timeline": {
+          "clips": [
+            {
+              "duration": 2.751,
+              "end": 2.751,
+              "id": "c7",
+              "kind": "video",
+              "media": "m6",
+              "name": "input.mp4",
+              "sourceStart": 0,
+              "start": 0,
+              "track": "t5"
+            },
+            {
+              "duration": 1.72,
+              "end": 4.471,
+              "id": "c11",
+              "kind": "video",
+              "media": "m6",
+              "name": "input.mp4",
+              "sourceStart": 2.751,
+              "start": 2.751,
+              "track": "t5"
+            },
+            {
+              "duration": 2.482,
+              "end": 6.953,
+              "id": "c10",
+              "kind": "video",
+              "media": "m6",
+              "name": "input.mp4",
+              "sourceStart": 4.471,
+              "start": 4.471,
+              "track": "t5"
+            },
+            {
+              "duration": 1.906,
+              "end": 8.859,
+              "id": "c9",
+              "kind": "video",
+              "media": "m6",
+              "name": "input.mp4",
+              "sourceStart": 6.953,
+              "start": 6.953,
+              "track": "t5"
+            },
+            {
+              "duration": 3.141,
+              "end": 12,
+              "id": "c8",
+              "kind": "video",
+              "media": "m6",
+              "name": "input.mp4",
+              "sourceStart": 8.859,
+              "start": 8.859,
+              "track": "t5"
+            }
+          ],
+          "duration": 12,
+          "id": "tl1",
+          "name": "Timeline 1",
+          "tracks": [
+            {
+              "id": "t5",
+              "index": 0
+            },
+            {
+              "id": "t4",
+              "index": 1
+            },
+            {
+              "id": "t3",
+              "index": 2
+            },
+            {
+              "id": "t2",
+              "index": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "clips_remove",
+      "ok": true,
+      "summary": "ok",
+      "data": {
+        "canRedo": false,
+        "canUndo": true,
+        "media": [
+          {
+            "duration": 12,
+            "hasAudio": true,
+            "height": 360,
+            "id": "m6",
+            "kind": "video",
+            "name": "input.mp4",
+            "path": "/home/ubuntu/.concat-agent-cut/smoke/input.mp4",
+            "width": 640
+          }
+        ],
+        "project": {
+          "fps": 24,
+          "height": 360,
+          "name": "edit",
+          "width": 640
+        },
+        "timeline": {
+          "clips": [
+            {
+              "duration": 2.751,
+              "end": 2.751,
+              "id": "c7",
+              "kind": "video",
+              "media": "m6",
+              "name": "input.mp4",
+              "sourceStart": 0,
+              "start": 0,
+              "track": "t5"
+            },
+            {
+              "duration": 2.482,
+              "end": 5.233,
+              "id": "c10",
+              "kind": "video",
+              "media": "m6",
+              "name": "input.mp4",
+              "sourceStart": 4.471,
+              "start": 2.751,
+              "track": "t5"
+            },
+            {
+              "duration": 3.141,
+              "end": 8.374,
+              "id": "c8",
+              "kind": "video",
+              "media": "m6",
+              "name": "input.mp4",
+              "sourceStart": 8.859,
+              "start": 5.233,
+              "track": "t5"
+            }
+          ],
+          "duration": 8.374,
+          "id": "tl1",
+          "name": "Timeline 1",
+          "tracks": [
+            {
+              "id": "t5",
+              "index": 0
+            },
+            {
+              "id": "t4",
+              "index": 1
+            },
+            {
+              "id": "t3",
+              "index": 2
+            },
+            {
+              "id": "t2",
+              "index": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "preview_frame",
+      "ok": true,
+      "summary": "frame 640×360",
+      "data": {
+        "height": 360,
+        "path": "/home/ubuntu/.concat-agent-cut/smoke/frames/2.png",
+        "width": 640
+      }
+    },
+    {
+      "tool": "title_add",
+      "ok": true,
+      "summary": "created c13",
+      "data": {
+        "canRedo": false,
+        "canUndo": true,
+        "createdId": "c13",
+        "media": [
+          {
+            "duration": 12,
+            "hasAudio": true,
+            "height": 360,
+            "id": "m6",
+            "kind": "video",
+            "name": "input.mp4",
+            "path": "/home/ubuntu/.concat-agent-cut/smoke/input.mp4",
+            "width": 640
+          }
+        ],
+        "project": {
+          "fps": 24,
+          "height": 360,
+          "name": "edit",
+          "width": 640
+        },
+        "timeline": {
+          "clips": [
+            {
+              "duration": 2,
+              "end": 2,
+              "id": "c13",
+              "kind": "text",
+              "name": "Concat Agent Cut",
+              "start": 0,
+              "text": "Concat Agent Cut",
+              "track": "t12"
+            },
+            {
+              "duration": 2.751,
+              "end": 2.751,
+              "id": "c7",
+              "kind": "video",
+              "media": "m6",
+              "name": "input.mp4",
+              "sourceStart": 0,
+              "start": 0,
+              "track": "t5"
+            },
+            {
+              "duration": 2.482,
+              "end": 5.233,
+              "id": "c10",
+              "kind": "video",
+              "media": "m6",
+              "name": "input.mp4",
+              "sourceStart": 4.471,
+              "start": 2.751,
+              "track": "t5"
+            },
+            {
+              "duration": 3.141,
+              "end": 8.374,
+              "id": "c8",
+              "kind": "video",
+              "media": "m6",
+              "name": "input.mp4",
+              "sourceStart": 8.859,
+              "start": 5.233,
+              "track": "t5"
+            }
+          ],
+          "duration": 8.374,
+          "id": "tl1",
+          "name": "Timeline 1",
+          "tracks": [
+            {
+              "id": "t12",
+              "index": 0
+            },
+            {
+              "id": "t5",
+              "index": 1
+            },
+            {
+              "id": "t4",
+              "index": 2
+            },
+            {
+              "id": "t3",
+              "index": 3
+            },
+            {
+              "id": "t2",
+              "index": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "captions_add",
+      "ok": true,
+      "summary": "created t14",
+      "data": {
+        "canRedo": false,
+        "canUndo": true,
+        "createdId": "t14",
+        "media": [
+          {
+            "duration": 12,
+            "hasAudio": true,
+            "height": 360,
+            "id": "m6",
+            "kind": "video",
+            "name": "input.mp4",
+            "path": "/home/ubuntu/.concat-agent-cut/smoke/input.mp4",
+            "width": 640
+          }
+        ],
+        "project": {
+          "fps": 24,
+          "height": 360,
+          "name": "edit",
+          "width": 640
+        },
+        "timeline": {
+          "clips": [
+            {
+              "duration": 2,
+              "end": 2,
+              "id": "c13",
+              "kind": "text",
+              "name": "Concat Agent Cut",
+              "start": 0,
+              "text": "Concat Agent Cut",
+              "track": "t12"
+            },
+            {
+              "duration": 2.751,
+              "end": 2.751,
+              "id": "c7",
+              "kind": "video",
+              "media": "m6",
+              "name": "input.mp4",
+              "sourceStart": 0,
+              "start": 0,
+              "track": "t5"
+            },
+            {
+              "duration": 2.2,
+              "end": 2.6,
+              "id": "c15",
+              "kind": "text",
+              "name": "First burst of the sample.",
+              "offsetY": 0.35,
+              "start": 0.4,
+              "text": "First burst of the sample.",
+              "track": "t14"
+            },
+            {
+              "duration": 2.482,
+              "end": 5.233,
+              "id": "c10",
+              "kind": "video",
+              "media": "m6",
+              "name": "input.mp4",
+              "sourceStart": 4.471,
+              "start": 2.751,
+              "track": "t5"
+            },
+            {
+              "duration": 2.2,
+              "end": 5.08,
+              "id": "c16",
+              "kind": "text",
+              "name": "Second burst after the gap.",
+              "offsetY": 0.35,
+              "start": 2.88,
+              "text": "Second burst after the gap.",
+              "track": "t14"
+            },
+            {
+              "duration": 3.141,
+              "end": 8.374,
+              "id": "c8",
+              "kind": "video",
+              "media": "m6",
+              "name": "input.mp4",
+              "sourceStart": 8.859,
+              "start": 5.233,
+              "track": "t5"
+            },
+            {
+              "duration": 2.6,
+              "end": 7.974,
+              "id": "c17",
+              "kind": "text",
+              "name": "Third burst, then the end.",
+              "offsetY": 0.35,
+              "start": 5.374,
+              "text": "Third burst, then the end.",
+              "track": "t14"
+            }
+          ],
+          "duration": 8.374,
+          "id": "tl1",
+          "name": "Timeline 1",
+          "tracks": [
+            {
+              "id": "t14",
+              "index": 0
+            },
+            {
+              "id": "t12",
+              "index": 1
+            },
+            {
+              "id": "t5",
+              "index": 2
+            },
+            {
+              "id": "t4",
+              "index": 3
+            },
+            {
+              "id": "t3",
+              "index": 4
+            },
+            {
+              "id": "t2",
+              "index": 5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "timeline_read",
+      "ok": true,
+      "summary": "7 clips",
+      "data": {
+        "canRedo": false,
+        "canUndo": true,
+        "media": [
+          {
+            "duration": 12,
+            "hasAudio": true,
+            "height": 360,
+            "id": "m6",
+            "kind": "video",
+            "name": "input.mp4",
+            "path": "/home/ubuntu/.concat-agent-cut/smoke/input.mp4",
+            "width": 640
+          }
+        ],
+        "project": {
+          "fps": 24,
+          "height": 360,
+          "name": "edit",
+          "width": 640
+        },
+        "timeline": {
+          "clips": [
+            {
+              "duration": 2,
+              "end": 2,
+              "id": "c13",
+              "kind": "text",
+              "name": "Concat Agent Cut",
+              "start": 0,
+              "text": "Concat Agent Cut",
+              "track": "t12"
+            },
+            {
+              "duration": 2.751,
+              "end": 2.751,
+              "id": "c7",
+              "kind": "video",
+              "media": "m6",
+              "name": "input.mp4",
+              "sourceStart": 0,
+              "start": 0,
+              "track": "t5"
+            },
+            {
+              "duration": 2.2,
+              "end": 2.6,
+              "id": "c15",
+              "kind": "text",
+              "name": "First burst of the sample.",
+              "offsetY": 0.35,
+              "start": 0.4,
+              "text": "First burst of the sample.",
+              "track": "t14"
+            },
+            {
+              "duration": 2.482,
+              "end": 5.233,
+              "id": "c10",
+              "kind": "video",
+              "media": "m6",
+              "name": "input.mp4",
+              "sourceStart": 4.471,
+              "start": 2.751,
+              "track": "t5"
+            },
+            {
+              "duration": 2.2,
+              "end": 5.08,
+              "id": "c16",
+              "kind": "text",
+              "name": "Second burst after the gap.",
+              "offsetY": 0.35,
+              "start": 2.88,
+              "text": "Second burst after the gap.",
+              "track": "t14"
+            },
+            {
+              "duration": 3.141,
+              "end": 8.374,
+              "id": "c8",
+              "kind": "video",
+              "media": "m6",
+              "name": "input.mp4",
+              "sourceStart": 8.859,
+              "start": 5.233,
+              "track": "t5"
+            },
+            {
+              "duration": 2.6,
+              "end": 7.974,
+              "id": "c17",
+              "kind": "text",
+              "name": "Third burst, then the end.",
+              "offsetY": 0.35,
+              "start": 5.374,
+              "text": "Third burst, then the end.",
+              "track": "t14"
+            }
+          ],
+          "duration": 8.374,
+          "id": "tl1",
+          "name": "Timeline 1",
+          "tracks": [
+            {
+              "id": "t14",
+              "index": 0
+            },
+            {
+              "id": "t12",
+              "index": 1
+            },
+            {
+              "id": "t5",
+              "index": 2
+            },
+            {
+              "id": "t4",
+              "index": 3
+            },
+            {
+              "id": "t3",
+              "index": 4
+            },
+            {
+              "id": "t2",
+              "index": 5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "preview_frame",
+      "ok": true,
+      "summary": "frame 640×360",
+      "data": {
+        "height": 360,
+        "path": "/home/ubuntu/.concat-agent-cut/smoke/frames/3.png",
+        "width": 640
+      }
+    },
+    {
+      "tool": "project_save",
+      "ok": true,
+      "summary": "ok",
+      "data": {}
+    },
+    {
+      "tool": "export_start",
+      "ok": true,
+      "summary": "job j1",
+      "data": {
+        "job": "j1",
+        "output": "/home/ubuntu/.concat-agent-cut/smoke/output.mp4",
+        "path": "/home/ubuntu/.concat-agent-cut/smoke/edit"
+      }
+    },
+    {
+      "tool": "export_wait",
+      "ok": true,
+      "summary": "state done",
+      "data": {
+        "fraction": 1,
+        "frame": 201,
+        "height": 360,
+        "job": "j1",
+        "output": "/home/ubuntu/.concat-agent-cut/smoke/output.mp4",
+        "path": "/home/ubuntu/.concat-agent-cut/smoke/edit",
+        "stage": "muxing",
+        "state": "done",
+        "total": 201,
+        "width": 640
+      }
+    }
+  ]
+}
