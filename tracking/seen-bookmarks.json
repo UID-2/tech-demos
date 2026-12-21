@@ -17,6 +17,12 @@
       "title": "Omnigraph (ModernRelay) — open-source graph database with git-style branches, typed ontology, and unified vector/BM25/graph retrieval",
       "url": "https://x.com/akshay_pachaar/status/2133181870401839204",
       "date": "2026-12-18"
+    },
+    {
+      "id": "2133986921282199823",
+      "title": "Restate Durable Actors — open-source Durable Objects on Restate with per-key SQLite, sequential queues, and crash-resilient agent turns (@restatedev/actors)",
+      "url": "https://x.com/restatedev/status/2133986921282199823",
+      "date": "2026-12-21"
     }
   ],
   "approved": [
