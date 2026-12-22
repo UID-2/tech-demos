@@ -7,12 +7,6 @@
       "date": "2026-12-15"
     },
     {
-      "id": "2132821520988676422",
-      "title": "CADground — open-source 3D agent harness for real-world scans (AI agent flies a virtual drone, measures, reconstructs CAD)",
-      "url": "https://x.com/Okendokenn/status/2132821520988676422",
-      "date": "2026-12-16"
-    },
-    {
       "id": "2135153341860610055",
       "title": "Fishbowl UI (finktheartist) — MIT-licensed zero-dependency Web Components kit where 9 UI controls are live glass goldfish tanks",
       "url": "https://x.com/crtvTeknologist/status/2135153341860610055",
@@ -46,6 +40,13 @@
       "title": "Restate Durable Actors — open-source Durable Objects on Restate with per-key SQLite, sequential queues, and crash-resilient agent turns (@restatedev/actors)",
       "url": "https://x.com/restatedev/status/2133986921282199823",
       "date": "2026-12-21",
+      "approved_date": "2026-12-22"
+    },
+    {
+      "id": "2132821520988676422",
+      "title": "CADground — open-source 3D agent harness for real-world scans (AI agent flies a virtual drone, measures, reconstructs CAD)",
+      "url": "https://x.com/Okendokenn/status/2132821520988676422",
+      "date": "2026-12-16",
       "approved_date": "2026-12-22"
     }
   ],
