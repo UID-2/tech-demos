@@ -11,6 +11,7 @@ import type {
   SwarmState,
 } from "../src/shared/types.ts";
 import { InProcessEngine } from "./inprocess-engine.ts";
+import { requireKnownActorKey, UnknownActorKeyError } from "./keys.ts";
 import { decideMode, parseModeRequest } from "./mode.ts";
 import { ensureRuntimeDirs } from "./paths.ts";
 import { RealEngine } from "./real-engine.ts";
@@ -206,8 +207,9 @@ const server = Bun.serve({
         return json(await buildState());
       }
       if (request.method === "POST" && url.pathname === "/api/select") {
+        if (!engine) return json({ error: bootError ?? "engine is not ready" }, 503);
         const body = await readBody<{ key: string }>(request);
-        selectedKey = body.key;
+        selectedKey = requireKnownActorKey(body.key, engine.keysInPlay());
         return json({ ok: true, selectedKey });
       }
       if (request.method === "POST" && url.pathname === "/api/start") {
@@ -220,7 +222,10 @@ const server = Bun.serve({
       }
       if (request.method === "POST" && url.pathname.startsWith("/api/crash/")) {
         if (!engine) return json({ error: bootError ?? "engine is not ready" }, 503);
-        const key = decodeURIComponent(url.pathname.slice("/api/crash/".length));
+        const key = requireKnownActorKey(
+          decodeURIComponent(url.pathname.slice("/api/crash/".length)),
+          engine.keysInPlay(),
+        );
         await engine.crashOne(key);
         crashCounts.set(key, (crashCounts.get(key) ?? 0) + 1);
         selectedKey = key;
@@ -242,13 +247,19 @@ const server = Bun.serve({
       }
       if (request.method === "GET" && url.pathname.startsWith("/api/inspect/")) {
         if (!engine) return json({ error: bootError ?? "engine is not ready" }, 503);
-        const key = decodeURIComponent(url.pathname.slice("/api/inspect/".length));
+        const key = requireKnownActorKey(
+          decodeURIComponent(url.pathname.slice("/api/inspect/".length)),
+          engine.keysInPlay(),
+        );
         const inspect: InspectResult = await engine.inspect(key);
         const queue: QueueEntry[] = await engine.queueFor(key);
         return json({ inspect, queue });
       }
       return json({ error: "not found" }, 404);
     } catch (error) {
+      if (error instanceof UnknownActorKeyError) {
+        return json({ error: error.message }, error.status);
+      }
       return json({ error: error instanceof Error ? error.message : String(error) }, 400);
     }
   },

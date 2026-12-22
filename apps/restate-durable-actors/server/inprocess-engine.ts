@@ -3,6 +3,7 @@ import { actorKey, jobId, STEP_COUNT } from "../src/shared/steps.ts";
 import type { InspectResult, QueueEntry, RuntimeMode, StartRequest } from "../src/shared/types.ts";
 import { requestCrash, worker } from "./actor.ts";
 import { attemptHost } from "./host.ts";
+import { requireKnownActorKey } from "./keys.ts";
 
 type Invocation = {
   id: string;
@@ -97,6 +98,7 @@ export class InProcessEngine {
   }
 
   crashOne(key: string): void {
+    requireKnownActorKey(key, this.keysInPlay());
     const actor = this.actors.get(key);
     if (!actor?.running) {
       throw new Error(`${key} is not running`);
@@ -129,6 +131,7 @@ export class InProcessEngine {
   }
 
   queueFor(key: string): QueueEntry[] {
+    requireKnownActorKey(key, this.keysInPlay());
     const actor = this.actors.get(key);
     if (!actor) return [];
     const entries: QueueEntry[] = [];
@@ -169,6 +172,7 @@ export class InProcessEngine {
   }
 
   async inspect(key: string): Promise<InspectResult> {
+    requireKnownActorKey(key, this.keysInPlay());
     const actor = this.actors.get(key);
     if (!actor) {
       return { tables: ["steps", "attempts", "events"], steps: [], attempts: [], events: [] };

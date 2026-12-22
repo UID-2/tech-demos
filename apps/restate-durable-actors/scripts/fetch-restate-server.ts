@@ -1,6 +1,14 @@
-import { chmodSync, existsSync, mkdirSync, readdirSync, renameSync, rmSync, statSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync } from "node:fs";
 import { arch } from "node:os";
 import { join } from "node:path";
+import {
+  PINNED_INDEX_DIGEST,
+  assertSha256,
+  pinnedBinaryDigest,
+  pinnedLayerDigests,
+  pinnedManifestDigest,
+  sha256Digest,
+} from "./digest.ts";
 
 const IMAGE = "restatedev/restate";
 const TAG = "1.8.2-actors";
@@ -38,12 +46,27 @@ async function run(cmd: string[], cwd?: string): Promise<{ code: number; stdout:
   return { code, stdout, stderr };
 }
 
+function hashFile(path: string): string {
+  return sha256Digest(readFileSync(path));
+}
+
+function assertPinnedBinary(path: string): void {
+  const expected = pinnedBinaryDigest(machineArch());
+  if (!expected) return;
+  const actual = hashFile(path);
+  if (actual !== expected) {
+    throw new Error(`restate-server SHA-256 mismatch: expected ${expected}, got ${actual}`);
+  }
+}
+
 async function binaryWorks(path: string): Promise<boolean> {
   if (!existsSync(path)) return false;
   try {
+    assertPinnedBinary(path);
     const result = await run([path, "--version"]);
     return result.code === 0 && /restate-server/i.test(`${result.stdout} ${result.stderr}`);
-  } catch {
+  } catch (error) {
+    if (error instanceof Error && /SHA-256 mismatch/.test(error.message)) throw error;
     return false;
   }
 }
@@ -58,7 +81,7 @@ async function ghcrToken(): Promise<string> {
   return body.token;
 }
 
-async function ghcrJson(token: string, path: string, accept: string): Promise<ManifestList> {
+async function ghcrBytes(token: string, path: string, accept: string): Promise<Uint8Array> {
   const response = await fetch(`https://ghcr.io/v2/${IMAGE}/${path}`, {
     headers: {
       Authorization: `Bearer ${token}`,
@@ -68,17 +91,19 @@ async function ghcrJson(token: string, path: string, accept: string): Promise<Ma
   if (!response.ok) {
     throw new Error(`GHCR ${path} failed: ${response.status} ${await response.text()}`);
   }
-  return (await response.json()) as ManifestList;
+  return new Uint8Array(await response.arrayBuffer());
+}
+
+async function ghcrJson(token: string, path: string, accept: string, expectedDigest: string): Promise<ManifestList> {
+  const bytes = await ghcrBytes(token, path, accept);
+  assertSha256(bytes, expectedDigest, `GHCR ${path}`);
+  return JSON.parse(new TextDecoder().decode(bytes)) as ManifestList;
 }
 
 async function downloadBlob(token: string, digest: string, dest: string): Promise<void> {
-  const response = await fetch(`https://ghcr.io/v2/${IMAGE}/blobs/${digest}`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
-  if (!response.ok || !response.body) {
-    throw new Error(`GHCR blob ${digest} failed: ${response.status}`);
-  }
-  await Bun.write(dest, response);
+  const bytes = await ghcrBytes(token, `blobs/${digest}`, "application/octet-stream");
+  assertSha256(bytes, digest, `GHCR blob ${digest}`);
+  await Bun.write(dest, bytes);
 }
 
 function findBinary(dir: string): string | undefined {
@@ -110,6 +135,7 @@ async function extractFromDocker(): Promise<string> {
     await run(["docker", "rm", "-f", containerId]);
   }
   chmodSync(CACHED_BINARY, 0o755);
+  assertPinnedBinary(CACHED_BINARY);
   return CACHED_BINARY;
 }
 
@@ -129,23 +155,38 @@ async function extractFromGhcr(): Promise<string> {
       "application/vnd.oci.image.manifest.v1+json",
       "application/vnd.docker.distribution.manifest.v2+json",
     ].join(", "),
+    PINNED_INDEX_DIGEST,
   );
 
+  const wanted = machineArch();
   let image = index;
   if (index.manifests?.length) {
-    const wanted = machineArch();
     const match = index.manifests.find(
       (item) => item.platform?.os === "linux" && item.platform?.architecture === wanted,
     );
     if (!match) throw new Error(`no GHCR manifest for linux/${wanted}`);
+    const expectedManifest = pinnedManifestDigest(wanted);
+    if (match.digest !== expectedManifest) {
+      throw new Error(
+        `GHCR manifest digest mismatch for linux/${wanted}: expected ${expectedManifest}, got ${match.digest}`,
+      );
+    }
     image = await ghcrJson(
       token,
       `manifests/${match.digest}`,
       "application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.v2+json",
+      expectedManifest,
     );
   }
 
   if (!image.layers?.length) throw new Error("GHCR image manifest had no layers");
+  const expectedLayers = pinnedLayerDigests(wanted);
+  const actualLayers = image.layers.map((layer) => layer.digest);
+  if (actualLayers.length !== expectedLayers.length || actualLayers.some((digest, i) => digest !== expectedLayers[i])) {
+    throw new Error(
+      `GHCR layer digest mismatch for linux/${wanted}: expected ${expectedLayers.join(", ")}, got ${actualLayers.join(", ")}`,
+    );
+  }
 
   for (const [i, layer] of image.layers.entries()) {
     const blobName = `layer-${i}-${layer.digest.replace(":", "_")}.tar.gz`;
@@ -160,8 +201,10 @@ async function extractFromGhcr(): Promise<string> {
     }
     const found = findBinary(extractDir);
     if (found) {
+      assertPinnedBinary(found);
       renameSync(found, CACHED_BINARY);
       chmodSync(CACHED_BINARY, 0o755);
+      assertPinnedBinary(CACHED_BINARY);
       rmSync(work, { recursive: true, force: true });
       return CACHED_BINARY;
     }
@@ -179,7 +222,10 @@ export async function fetchRestateServer(): Promise<string> {
     return fromEnv;
   }
 
-  if (await binaryWorks(CACHED_BINARY)) return CACHED_BINARY;
+  if (existsSync(CACHED_BINARY)) {
+    assertPinnedBinary(CACHED_BINARY);
+    if (await binaryWorks(CACHED_BINARY)) return CACHED_BINARY;
+  }
 
   const docker = await run(["bash", "-lc", "command -v docker"]);
   if (docker.code === 0 && docker.stdout.trim()) {

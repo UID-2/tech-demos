@@ -4,6 +4,7 @@ import { actorKey, jobId, STEP_COUNT } from "../src/shared/steps.ts";
 import type { InspectResult, QueueEntry, RuntimeMode, StartRequest } from "../src/shared/types.ts";
 import { requestCrash } from "./actor.ts";
 import { fetchRestateServer, RESTATE_DIR } from "../scripts/fetch-restate-server.ts";
+import { requireKnownActorKey } from "./keys.ts";
 import { APP_ROOT, ensureRuntimeDirs } from "./paths.ts";
 import { WorkerSupervisor } from "./supervisor.ts";
 
@@ -139,7 +140,7 @@ export class RealEngine {
   }
 
   async crashOne(key: string): Promise<void> {
-    if (!this.keys.includes(key)) throw new Error(`unknown actor ${key}`);
+    requireKnownActorKey(key, this.keys);
     const interrupted = await this.runningKeys();
     requestCrash(key);
     for (const runningKey of interrupted.length > 0 ? interrupted : [key]) {
@@ -169,8 +170,9 @@ export class RealEngine {
   }
 
   async inspect(key: string): Promise<InspectResult> {
+    requireKnownActorKey(key, this.keys);
     try {
-      const response = await fetch(`${INGRESS}/worker/${key}/inspect`, {
+      const response = await fetch(`${INGRESS}/worker/${encodeURIComponent(key)}/inspect`, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: "null",
@@ -185,6 +187,7 @@ export class RealEngine {
   }
 
   async queueFor(key: string): Promise<QueueEntry[]> {
+    requireKnownActorKey(key, this.keys);
     const query = `SELECT entry_id, target_handler_name, stage, status, sequence_number, num_attempts FROM sys_vqueues WHERE target_service_name = 'worker' AND target_service_key = '${key}' AND target_handler_name = 'run' ORDER BY sequence_number`;
     let response: Response;
     try {
@@ -237,7 +240,8 @@ export class RealEngine {
   }
 
   private async sendRun(key: string, job: string, stepMs: number): Promise<void> {
-    const response = await fetch(`${INGRESS}/worker/${key}/run/send`, {
+    requireKnownActorKey(key, this.keys);
+    const response = await fetch(`${INGRESS}/worker/${encodeURIComponent(key)}/run/send`, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ job, steps: STEP_COUNT, stepMs }),
