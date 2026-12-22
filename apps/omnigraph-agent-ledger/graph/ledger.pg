@@ -1,0 +1,25 @@
+// Agent ledger: tickets, specs and scripted agent runs.
+node Ticket {
+  slug: String @key
+  title: String
+  body: String @index
+  status: String
+  priority: I64?
+}
+
+node Spec {
+  slug: String @key
+  title: String
+  body: String @index
+}
+
+node AgentRun {
+  slug: String @key
+  agent: String
+  state: String
+  summary: String? @index
+}
+
+edge Specifies: Spec -> Ticket
+edge WorksOn: AgentRun -> Ticket
+edge DependsOn: Ticket -> Ticket

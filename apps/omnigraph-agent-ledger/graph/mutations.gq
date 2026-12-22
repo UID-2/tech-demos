@@ -1,0 +1,27 @@
+query insert_run($slug: String, $agent: String, $state: String, $summary: String) {
+  insert AgentRun { slug: $slug, agent: $agent, state: $state, summary: $summary }
+}
+
+query insert_works_on($run: String, $ticket: String) {
+  insert WorksOn { from: $run, to: $ticket }
+}
+
+query insert_spec($slug: String, $title: String, $body: String) {
+  insert Spec { slug: $slug, title: $title, body: $body }
+}
+
+query insert_specifies($spec: String, $ticket: String) {
+  insert Specifies { from: $spec, to: $ticket }
+}
+
+query set_ticket_status($slug: String, $status: String) {
+  update Ticket set { status: $status } where slug = $slug
+}
+
+query set_ticket_status_priority($slug: String, $status: String, $priority: I64) {
+  update Ticket set { status: $status, priority: $priority } where slug = $slug
+}
+
+query set_run_state($slug: String, $state: String, $summary: String) {
+  update AgentRun set { state: $state, summary: $summary } where slug = $slug
+}
