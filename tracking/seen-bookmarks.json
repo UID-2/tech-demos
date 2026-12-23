@@ -5,12 +5,6 @@
       "title": "Omega (Future AGI) — open-source TypeScript framework for long-running multi-agent teams, memory, and Studio debugger",
       "url": "https://x.com/itsjustnikhil/status/2132530510383788200",
       "date": "2026-12-15"
-    },
-    {
-      "id": "2135513281288896732",
-      "title": "cli-kit (benjilx) — open-source pure-character terminal kit with 24 loading states and 23 agent spinners for Python, Node, and shell",
-      "url": "https://x.com/benjix/status/2135513281288896732",
-      "date": "2026-12-23"
     }
   ],
   "approved": [
@@ -55,6 +49,13 @@
       "url": "https://x.com/crtvTeknologist/status/2135153341860610055",
       "date": "2026-12-22",
       "approved_date": "2026-12-22"
+    },
+    {
+      "id": "2135513281288896732",
+      "title": "cli-kit (benjilx) — open-source pure-character terminal kit with 24 loading states and 23 agent spinners for Python, Node, and shell",
+      "url": "https://x.com/benjix/status/2135513281288896732",
+      "date": "2026-12-23",
+      "approved_date": "2026-12-23"
     }
   ],
   "built": [
