@@ -1,0 +1,13 @@
+This directory contains files adapted from future-agi/omega
+(https://github.com/future-agi/omega), licensed under the Apache License, Version 2.0.
+
+Original files:
+- examples/docs/readme/incident-team.ts
+- examples/docs/readme/incident-team-replies.ts
+
+Changes: import paths were changed from `@omega/core` to `@future-agi/omega-core`
+so the published 1.8.3 package can run them. The society tree, role bidding,
+handoffs, verification check and growth remain the real Omega runtime.
+
+You may obtain a copy of the Apache License at:
+http://www.apache.org/licenses/LICENSE-2.0
