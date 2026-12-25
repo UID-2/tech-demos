@@ -1,12 +1,5 @@
 {
-  "proposed": [
-    {
-      "id": "2135724370534510595",
-      "title": "PixilUI Icons — MIT-licensed library of 1,490 CSS-only state-driven animated icons for AI agent UIs (waiting, working, failed, done)",
-      "url": "https://x.com/HeyAnantJ/status/2135724370534510595",
-      "date": "2026-12-24"
-    }
-  ],
+  "proposed": [],
   "approved": [
     {
       "id": "2131679721079677129",
@@ -63,6 +56,13 @@
       "url": "https://x.com/itsjustnikhil/status/2132530510383788200",
       "date": "2026-12-15",
       "approved_date": "2026-12-23"
+    },
+    {
+      "id": "2135724370534510595",
+      "title": "PixilUI Icons — MIT-licensed library of 1,490 CSS-only state-driven animated icons for AI agent UIs (waiting, working, failed, done)",
+      "url": "https://x.com/HeyAnantJ/status/2135724370534510595",
+      "date": "2026-12-24",
+      "approved_date": "2026-12-25"
     }
   ],
   "built": [
