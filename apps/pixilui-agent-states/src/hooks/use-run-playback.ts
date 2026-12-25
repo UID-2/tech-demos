@@ -115,7 +115,8 @@ export function useRunPlayback() {
     if (nextEntries.length === 0) {
       return
     }
-    setLog((current) => [...nextEntries.reverse(), ...current].slice(0, LOG_LIMIT))
+    const newestFirst = nextEntries.slice().reverse()
+    setLog((current) => [...newestFirst, ...current].slice(0, LOG_LIMIT))
   }, [snapshot.phaseIndex, started, timeline])
 
   function resetRun(nextScenario: Scenario = scenario) {
