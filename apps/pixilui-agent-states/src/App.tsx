@@ -77,8 +77,11 @@ export default function App() {
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
           <span>Jump to step</span>
           <Select
-            value={activeStep ?? undefined}
+            value={activeStep ?? "idle"}
             onValueChange={(value) => {
+              if (value === "idle") {
+                return
+              }
               run.jump(value as StepId)
             }}
           >
@@ -86,6 +89,7 @@ export default function App() {
               <SelectValue placeholder="Choose a step" />
             </SelectTrigger>
             <SelectContent>
+              <SelectItem value="idle">Choose a step</SelectItem>
               {STEP_IDS.map((step) => (
                 <SelectItem key={step} value={step}>
                   {STEP_LABELS[step]}
@@ -107,7 +111,7 @@ export default function App() {
           />
           <div className="flex flex-col gap-4">
             <FailurePanel scenario={run.scenario} onChange={run.changeScenario} />
-            <EventLog entries={run.log} snapshot={run.snapshot} still={stillPreview} />
+            <EventLog entries={run.log} still={stillPreview} />
           </div>
         </div>
 

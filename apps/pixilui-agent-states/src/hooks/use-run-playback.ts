@@ -26,6 +26,8 @@ const LOG_LIMIT = 12
 export interface LogEntry {
   id: number
   text: string
+  step: StepId
+  state: IconState
 }
 
 export function useRunPlayback() {
@@ -44,16 +46,17 @@ export function useRunPlayback() {
   const timeline = useMemo(() => buildTimeline(scenario), [scenario])
 
   useEffect(() => {
-    elapsedRef.current = elapsedMs
-  }, [elapsedMs])
-
-  useEffect(() => {
     speedRef.current = speed
   }, [speed])
 
   const snapshot: Snapshot = started ? stateAt(timeline, elapsedMs) : idleSnapshot()
   const displayed = applyOverrides(stepStates(snapshot), overrides)
   const headerState: IconState = started ? runState(timeline, elapsedMs) : "waiting"
+
+  function commitElapsed(next: number) {
+    elapsedRef.current = next
+    setElapsedMs(next)
+  }
 
   useEffect(() => {
     if (!playing || !started) {
@@ -85,23 +88,39 @@ export function useRunPlayback() {
       return
     }
     const phaseIndex = snapshot.phaseIndex
-    if (phaseIndex === lastPhaseRef.current) {
+    const previous = lastPhaseRef.current
+    if (phaseIndex === previous) {
       return
     }
-    const phase = timeline[phaseIndex]
     lastPhaseRef.current = phaseIndex
-    if (!phase) {
+    if (phaseIndex < 0) {
       return
     }
-    logIdRef.current += 1
-    const entry = { id: logIdRef.current, text: phase.log }
-    setLog((current) => [entry, ...current].slice(0, LOG_LIMIT))
+
+    const from = phaseIndex > previous ? previous + 1 : phaseIndex
+    const nextEntries: LogEntry[] = []
+    for (let index = from; index <= phaseIndex; index += 1) {
+      const phase = timeline[index]
+      if (!phase) {
+        continue
+      }
+      logIdRef.current += 1
+      nextEntries.push({
+        id: logIdRef.current,
+        text: phase.log,
+        step: phase.step,
+        state: phase.state,
+      })
+    }
+    if (nextEntries.length === 0) {
+      return
+    }
+    setLog((current) => [...nextEntries.reverse(), ...current].slice(0, LOG_LIMIT))
   }, [snapshot.phaseIndex, started, timeline])
 
   function resetRun(nextScenario: Scenario = scenario) {
     setScenario(nextScenario)
-    setElapsedMs(0)
-    elapsedRef.current = 0
+    commitElapsed(0)
     setStarted(false)
     setPlaying(false)
     setLog([])
@@ -109,7 +128,7 @@ export function useRunPlayback() {
   }
 
   function play() {
-    if (started && elapsedMs >= totalDuration(timeline)) {
+    if (started && elapsedRef.current >= totalDuration(timeline)) {
       resetRun()
       setStarted(true)
       setPlaying(true)
@@ -134,9 +153,8 @@ export function useRunPlayback() {
   function goForward() {
     setPlaying(false)
     setStarted(true)
-    const next = started ? stepForward(timeline, elapsedMs) : 0
-    setElapsedMs(next)
-    elapsedRef.current = next
+    const next = started ? stepForward(timeline, elapsedRef.current) : 0
+    commitElapsed(next)
   }
 
   function goBack() {
@@ -145,19 +163,13 @@ export function useRunPlayback() {
       return
     }
     const next = stepBack(timeline, elapsedRef.current)
-    setElapsedMs(next)
-    elapsedRef.current = next
-    if (next === 0) {
-      lastPhaseRef.current = -1
-    }
+    commitElapsed(next)
   }
 
   function jump(step: StepId) {
     setPlaying(false)
     setStarted(true)
-    const next = jumpToStep(timeline, step)
-    setElapsedMs(next)
-    elapsedRef.current = next
+    commitElapsed(jumpToStep(timeline, step))
   }
 
   function changeScenario(next: Scenario) {
