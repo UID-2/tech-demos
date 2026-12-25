@@ -1,0 +1,84 @@
+query tickets() {
+  match {
+    $t: Ticket
+  }
+  return { $t.slug as slug, $t.title as title, $t.status as status, $t.priority as priority, $t.body as body }
+  order { $t.slug }
+}
+
+query specs() {
+  match {
+    $s: Spec
+  }
+  return { $s.slug as slug, $s.title as title, $s.body as body }
+  order { $s.slug }
+}
+
+query runs() {
+  match {
+    $r: AgentRun
+  }
+  return { $r.slug as slug, $r.agent as agent, $r.state as state, $r.summary as summary }
+  order { $r.slug }
+}
+
+query search_tickets($q: String) {
+  match {
+    $t: Ticket
+  }
+  return { $t.slug as ticket, $t.title as title, $t.status as status, bm25($t.body, $q) as score }
+  order { bm25($t.body, $q) desc }
+  limit 10
+}
+
+query search_tickets_match($q: String) {
+  match {
+    $t: Ticket
+    search($t.body, $q)
+  }
+  return { $t.slug as ticket, $t.title as title, $t.status as status, bm25($t.body, $q) as score }
+  order { bm25($t.body, $q) desc }
+  limit 10
+}
+
+query search_spec_tickets($q: String) {
+  match {
+    $s: Spec
+    $s specifies $t
+  }
+  return { $s.slug as spec, $t.slug as ticket, $t.title as title, $t.status as status, bm25($t.body, $q) as score }
+  order { bm25($t.body, $q) desc }
+  limit 10
+}
+
+query search_spec_tickets_match($q: String) {
+  match {
+    $s: Spec
+    $s specifies $t
+    search($t.body, $q)
+  }
+  return { $s.slug as spec, $t.slug as ticket, $t.title as title, $t.status as status, bm25($t.body, $q) as score }
+  order { bm25($t.body, $q) desc }
+  limit 10
+}
+
+query search_run_tickets($q: String) {
+  match {
+    $r: AgentRun
+    $r worksOn $t
+  }
+  return { $r.slug as run, $t.slug as ticket, $t.title as title, $t.status as status, bm25($t.body, $q) as score }
+  order { bm25($t.body, $q) desc }
+  limit 10
+}
+
+query search_run_tickets_match($q: String) {
+  match {
+    $r: AgentRun
+    $r worksOn $t
+    search($t.body, $q)
+  }
+  return { $r.slug as run, $t.slug as ticket, $t.title as title, $t.status as status, bm25($t.body, $q) as score }
+  order { bm25($t.body, $q) desc }
+  limit 10
+}

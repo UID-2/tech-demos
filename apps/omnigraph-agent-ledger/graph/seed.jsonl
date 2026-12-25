@@ -1,0 +1,19 @@
+{"type":"Ticket","data":{"slug":"T-101","title":"Login timeout on mobile","body":"Mobile login times out after the session token refresh. Users see a timeout error on slow networks.","status":"open","priority":2}}
+{"type":"Ticket","data":{"slug":"T-102","title":"Search cache stays stale","body":"Ticket search cache stays stale after a merge. Results still show the old timeout wording.","status":"open","priority":2}}
+{"type":"Ticket","data":{"slug":"T-103","title":"Document branch merge","body":"Write docs for branch merge, dry run preview, and divergent update conflicts.","status":"open","priority":3}}
+{"type":"Ticket","data":{"slug":"T-104","title":"Export graph as JSONL","body":"Export should write every node and edge as JSONL so the ledger graph view can draw a branch.","status":"open","priority":3}}
+{"type":"Ticket","data":{"slug":"T-105","title":"Keep agent writes isolated","body":"Parallel agent branches must keep ticket updates isolated. A fixer write should not appear on the triage branch.","status":"open","priority":1}}
+{"type":"Ticket","data":{"slug":"T-106","title":"Rank tickets with BM25","body":"Combined graph and text search should rank tickets with BM25 after a traversal from specs or agent runs.","status":"open","priority":2}}
+{"type":"Ticket","data":{"slug":"T-107","title":"Show merge conflict ticket","body":"When two agents edit the same ticket status, the second merge must refuse with a divergent update conflict.","status":"open","priority":1}}
+{"type":"Ticket","data":{"slug":"T-108","title":"Reset ledger rebuilds graph","body":"Reset deletes the local graph and loads the seed tickets and specs again on main.","status":"open","priority":4}}
+{"type":"Spec","data":{"slug":"S-1","title":"Auth session refresh","body":"The mobile session refresh must survive a timeout and retry login without dropping the user."}}
+{"type":"Spec","data":{"slug":"S-2","title":"Search ranking","body":"Search ranking uses BM25 over ticket bodies and can restrict hits to tickets linked from a spec."}}
+{"type":"Spec","data":{"slug":"S-3","title":"Agent branch isolation","body":"Each agent branch records its run, works on tickets, and merges back into main after review."}}
+{"edge":"Specifies","from":"S-1","to":"T-101"}
+{"edge":"Specifies","from":"S-2","to":"T-102"}
+{"edge":"Specifies","from":"S-2","to":"T-106"}
+{"edge":"Specifies","from":"S-3","to":"T-103"}
+{"edge":"Specifies","from":"S-3","to":"T-105"}
+{"edge":"DependsOn","from":"T-102","to":"T-101"}
+{"edge":"DependsOn","from":"T-105","to":"T-103"}
+{"edge":"DependsOn","from":"T-107","to":"T-105"}
