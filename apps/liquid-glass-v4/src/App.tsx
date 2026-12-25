@@ -1,6 +1,6 @@
 import { CalendarBlank, Pulse, SquaresFour } from "@phosphor-icons/react"
 import { createDateInputController } from "@ui-sdk/react/date-input"
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { BackdropLayer } from "@/components/backdrops"
 import {
   GlassActionButton,
@@ -57,6 +57,7 @@ export default function App() {
   const [reelValue, setReelValue] = useState(() => toLocalIso(roundToMinuteStep(new Date(), 5)))
   const [activity, setActivity] = useState<string[]>(["Deck ready"])
   const reelController = useMemo(() => createDateInputController(), [])
+  const previousSection = useRef<SectionId | null>(null)
   const glassReady = useGlassReady()
   const glass = materialProps(material)
   const tintClass = glass.className
@@ -70,6 +71,11 @@ export default function App() {
   }
 
   useEffect(() => {
+    const previous = previousSection.current
+    previousSection.current = section
+    if (previous === null || previous === section) {
+      return
+    }
     document.getElementById(`panel-${section}`)?.scrollIntoView({ behavior: "smooth", block: "start" })
   }, [section])
 
