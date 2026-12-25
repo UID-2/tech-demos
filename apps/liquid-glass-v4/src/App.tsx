@@ -1,6 +1,6 @@
 import { CalendarBlank, Pulse, SquaresFour } from "@phosphor-icons/react"
 import { createDateInputController } from "@ui-sdk/react/date-input"
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { BackdropLayer } from "@/components/backdrops"
 import {
   GlassActionButton,
@@ -67,8 +67,11 @@ export default function App() {
 
   const onSection = (next: SectionId) => {
     setSection(next)
-    document.getElementById(`panel-${next}`)?.scrollIntoView({ behavior: "smooth", block: "start" })
   }
+
+  useEffect(() => {
+    document.getElementById(`panel-${section}`)?.scrollIntoView({ behavior: "smooth", block: "start" })
+  }, [section])
 
   return (
     <div className="deck-shell">
@@ -123,8 +126,17 @@ export default function App() {
                 errorLabel="Deploy failed, press to retry"
                 resetKey={deployRun}
                 onAction={() => {
-                  note(failNext ? "Deploy failed" : "Deploy started")
-                  return deployAction({ fail: failNext, ms: 1600 })()
+                  const fail = failNext
+                  note("Deploy started")
+                  return deployAction({ fail, ms: 1600 })().then(
+                    () => {
+                      note("Deployed")
+                    },
+                    (error: unknown) => {
+                      note("Deploy failed")
+                      throw error
+                    },
+                  )
                 }}
               >
                 Deploy

@@ -94,13 +94,20 @@ function SceneBackdrop({ paused }: { paused: boolean }) {
       }
     }
 
+    const onResize = () => {
+      resize()
+      if (paused) {
+        draw(performance.now())
+      }
+    }
+
     resize()
-    window.addEventListener("resize", resize)
+    window.addEventListener("resize", onResize)
     draw(performance.now())
 
     return () => {
       cancelAnimationFrame(raf)
-      window.removeEventListener("resize", resize)
+      window.removeEventListener("resize", onResize)
     }
   }, [paused])
 
