@@ -1,0 +1,30 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Count 1 /Kids [3 0 R] >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj
+4 0 obj << /Length 590 >> stream
+BT /F1 22 Tf 1 0 0 1 72 730 Tm (INVOICE 1042) Tj ET
+BT /F1 12 Tf 1 0 0 1 72 700 Tm (Northwind Workspace) Tj ET
+BT /F1 12 Tf 1 0 0 1 72 660 Tm (Bill to) Tj ET
+BT /F1 12 Tf 1 0 0 1 72 642 Tm (Jordan Hale) Tj ET
+BT /F1 12 Tf 1 0 0 1 72 624 Tm (18 Cedar Lane) Tj ET
+BT /F1 12 Tf 1 0 0 1 72 606 Tm (Portland, OR 97205) Tj ET
+BT /F1 12 Tf 1 0 0 1 72 588 Tm (jordan.hale@example.com) Tj ET
+BT /F1 12 Tf 1 0 0 1 72 546 Tm (Description: Workspace subscription, December) Tj ET
+BT /F1 12 Tf 1 0 0 1 72 528 Tm (Amount due: $240.00) Tj ET
+BT /F1 12 Tf 1 0 0 1 72 500 Tm (Please pay by January 5.) Tj ET
+endstream
+endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000882 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+952
+%%EOF
