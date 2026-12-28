@@ -1,11 +1,23 @@
 import type { UIMessage } from "ai"
-import { agent } from "../agent-bridge"
+import { agent, withAgentApply } from "../agent-bridge"
 import type { CopilotCallbacks } from "./copilot"
 
 interface LiveToolCall {
   id: string
   name: string
   arguments: unknown
+}
+
+interface LiveToolResult {
+  id: string
+  name: string
+  arguments: unknown
+  output: unknown
+}
+
+interface LiveTurnRecord {
+  toolCalls: LiveToolCall[]
+  results: LiveToolResult[]
 }
 
 interface LiveTurn {
@@ -27,11 +39,27 @@ function historyFrom(messages: UIMessage[]) {
   }))
 }
 
-async function postTurn(body: unknown): Promise<LiveTurn> {
+function actFailed(output: unknown): string | null {
+  if (!output || typeof output !== "object") return null
+  if ("ok" in output && output.ok === false) {
+    const error = "error" in output ? output.error : undefined
+    if (error && typeof error === "object" && "message" in error) {
+      return String(error.message)
+    }
+    return "The step failed."
+  }
+  if ("error" in output && typeof output.error === "string") {
+    return output.error
+  }
+  return null
+}
+
+async function postTurn(body: unknown, signal?: AbortSignal): Promise<LiveTurn> {
   const response = await fetch("/api/chat", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
+    signal,
   })
   if (!response.ok) {
     return { error: `Live model request failed (${response.status}).` }
@@ -39,7 +67,7 @@ async function postTurn(body: unknown): Promise<LiveTurn> {
   return (await response.json()) as LiveTurn
 }
 
-async function runTool(call: LiveToolCall): Promise<unknown> {
+async function runTool(call: LiveToolCall, signal?: AbortSignal): Promise<unknown> {
   switch (call.name) {
     case "snapshot":
       return agent.snapshot()
@@ -53,7 +81,9 @@ async function runTool(call: LiveToolCall): Promise<unknown> {
         },
       )
     case "act":
-      return agent.act(call.arguments as Parameters<typeof agent.act>[0])
+      return withAgentApply(() =>
+        agent.act(call.arguments as Parameters<typeof agent.act>[0], { signal }),
+      )
     default:
       return { error: `Unknown tool ${call.name}` }
   }
@@ -74,6 +104,7 @@ export async function runLive(
   text: string,
   prior: UIMessage[],
   callbacks: CopilotCallbacks,
+  signal?: AbortSignal,
 ): Promise<void> {
   callbacks.setStatus("streaming")
   const reply: UIMessage = {
@@ -87,10 +118,10 @@ export async function runLive(
     ...historyFrom(prior),
     { role: "user" as const, content: text },
   ]
-  const toolResults: { id: string; name: string; output: unknown }[] = []
+  const turns: LiveTurnRecord[] = []
 
   for (let turn = 0; turn < 8; turn += 1) {
-    const result = await postTurn({ messages: transcript, toolResults })
+    const result = await postTurn({ messages: transcript, turns }, signal)
     if (result.error) {
       callbacks.updateMessage(reply.id, (message) => ({
         ...message,
@@ -101,6 +132,7 @@ export async function runLive(
     }
 
     if (result.toolCalls && result.toolCalls.length > 0) {
+      const record: LiveTurnRecord = { toolCalls: result.toolCalls, results: [] }
       for (const call of result.toolCalls) {
         callbacks.updateMessage(reply.id, (message) => ({
           ...message,
@@ -115,20 +147,35 @@ export async function runLive(
             },
           ],
         }))
-        const output = await runTool(call)
-        toolResults.push({ id: call.id, name: call.name, output })
+        const output = await runTool(call, signal)
+        record.results.push({
+          id: call.id,
+          name: call.name,
+          arguments: call.arguments ?? {},
+          output,
+        })
+        const failure = call.name === "act" ? actFailed(output) : null
         callbacks.updateMessage(reply.id, (message) => ({
           ...message,
           parts: message.parts.map((part) =>
             part.type === "dynamic-tool" && part.toolCallId === call.id
-              ? {
-                  type: "dynamic-tool",
-                  toolName: call.name,
-                  toolCallId: call.id,
-                  state: "output-available",
-                  input: call.arguments ?? {},
-                  output,
-                }
+              ? failure
+                ? {
+                    type: "dynamic-tool",
+                    toolName: call.name,
+                    toolCallId: call.id,
+                    state: "output-error",
+                    input: call.arguments ?? {},
+                    errorText: failure,
+                  }
+                : {
+                    type: "dynamic-tool",
+                    toolName: call.name,
+                    toolCallId: call.id,
+                    state: "output-available",
+                    input: call.arguments ?? {},
+                    output,
+                  }
               : part,
           ),
         }))
@@ -140,15 +187,18 @@ export async function runLive(
               id: nextId("log"),
               label: change?.label ?? step.ref ?? "control",
               action: "act",
-              detail: change
-                ? `${change.label ?? change.key} → ${String(change.value)}`
-                : "act",
+              detail: failure
+                ? failure
+                : change
+                  ? `${change.label ?? change.key} → ${String(change.value)}`
+                  : "act",
               who: "co-pilot",
             })
             if (change?.label) callbacks.markActor(change.label, "co-pilot")
           }
         }
       }
+      turns.push(record)
       continue
     }
 

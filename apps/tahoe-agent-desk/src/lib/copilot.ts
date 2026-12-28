@@ -1,6 +1,6 @@
 import type { AgentChange, AgentComponent } from "@ui-sdk/react/agent"
 import type { UIMessage } from "ai"
-import { agent } from "../agent-bridge"
+import { agent, withAgentApply } from "../agent-bridge"
 import {
   describeChange,
   scriptReply,
@@ -28,8 +28,26 @@ export interface CopilotCallbacks {
   markActor: (label: string, who: "co-pilot" | "you") => void
 }
 
-function pause(ms: number) {
-  return new Promise((resolve) => setTimeout(resolve, ms))
+function pause(ms: number, signal?: AbortSignal) {
+  return new Promise<void>((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(signal.reason ?? new DOMException("Stopped", "AbortError"))
+      return
+    }
+    const timer = setTimeout(() => resolve(), ms)
+    signal?.addEventListener(
+      "abort",
+      () => {
+        clearTimeout(timer)
+        reject(signal.reason ?? new DOMException("Stopped", "AbortError"))
+      },
+      { once: true },
+    )
+  })
+}
+
+export function isAbortError(error: unknown) {
+  return error instanceof DOMException && error.name === "AbortError"
 }
 
 function nextId(prefix: string) {
@@ -135,6 +153,7 @@ export async function runScripted(
   script: ScriptName,
   callbacks: CopilotCallbacks,
   pauseMs = 700,
+  signal?: AbortSignal,
 ): Promise<void> {
   callbacks.setStatus("streaming")
   const reply = assistantShell()
@@ -148,7 +167,7 @@ export async function runScripted(
       toolPart("snapshot", snapshotId, "input-available", {}),
     ],
   }))
-  await pause(pauseMs)
+  await pause(pauseMs, signal)
 
   const snapshot = agent.snapshot()
   callbacks.updateMessage(reply.id, (message) => ({
@@ -171,7 +190,7 @@ export async function runScripted(
   let declined = false
 
   for (const step of steps) {
-    await pause(pauseMs)
+    await pause(pauseMs, signal)
     const toolCallId = nextId("tool")
     callbacks.updateMessage(reply.id, (message) => ({
       ...message,
@@ -183,7 +202,9 @@ export async function runScripted(
 
     const before = agent.snapshot().find((item) => item.label === step.ref)
     const previous = controlValue(before)
-    const result = await agent.act({ steps: [step] })
+    const result = await withAgentApply(() =>
+      agent.act({ steps: [step] }, { signal }),
+    )
     callbacks.updateMessage(reply.id, (message) => ({
       ...message,
       parts: message.parts.map((part) =>
@@ -236,7 +257,13 @@ export async function runScripted(
   callbacks.setStatus("ready")
 }
 
-export async function runUnknown(callbacks: CopilotCallbacks): Promise<void> {
+export async function runUnknown(
+  callbacks: CopilotCallbacks,
+  signal?: AbortSignal,
+): Promise<void> {
+  if (signal?.aborted) {
+    throw signal.reason ?? new DOMException("Stopped", "AbortError")
+  }
   callbacks.setStatus("streaming")
   callbacks.appendMessage({
     id: nextId("assistant"),

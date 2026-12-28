@@ -5,8 +5,9 @@ import { CopilotPanel } from "@/components/copilot-panel"
 import { SettingsForm } from "@/components/settings-form"
 import { Toaster, toast } from "@/components/tahoeui/ui/toast"
 import { TahoeProvider } from "@/components/tahoeui/system/provider"
-import { setAskPerson } from "@/agent-bridge"
+import { applyingAgent, setAskPerson } from "@/agent-bridge"
 import {
+  isAbortError,
   runScripted,
   runUnknown,
   userMessage,
@@ -30,6 +31,8 @@ export default function App() {
 
   const deskRef = useRef(desk)
   const agentActing = useRef(false)
+  const runId = useRef(0)
+  const abortRef = useRef<AbortController | null>(null)
   const approvalWait = useRef<((ok: boolean) => void) | null>(null)
   const messagesRef = useRef(messages)
 
@@ -37,7 +40,7 @@ export default function App() {
   messagesRef.current = messages
 
   const markPerson = useCallback((label: string, before: unknown, after: unknown) => {
-    if (agentActing.current) return
+    if (applyingAgent.current) return
     setLog((rows) => [
       ...rows,
       {
@@ -58,21 +61,35 @@ export default function App() {
     [markPerson],
   )
 
+  const finishApproval = useCallback((ok: boolean) => {
+    approvalWait.current?.(ok)
+    approvalWait.current = null
+    setApproval({ open: false, message: "" })
+  }, [])
+
   useEffect(() => {
-    setAskPerson((confirm) => {
+    setAskPerson((confirm, signal) => {
       return new Promise<boolean>((resolve) => {
-        approvalWait.current = resolve
+        const settle = (ok: boolean) => {
+          signal?.removeEventListener("abort", onAbort)
+          resolve(ok)
+        }
+        const onAbort = () => {
+          approvalWait.current = null
+          setApproval({ open: false, message: "" })
+          settle(false)
+        }
+        approvalWait.current = settle
         setApproval({ open: true, message: confirm })
+        if (signal?.aborted) {
+          onAbort()
+          return
+        }
+        signal?.addEventListener("abort", onAbort, { once: true })
       })
     })
     void detectLiveMode().then(setLive)
   }, [])
-
-  const finishApproval = (ok: boolean) => {
-    approvalWait.current?.(ok)
-    approvalWait.current = null
-    setApproval({ open: false, message: "" })
-  }
 
   const callbacks: CopilotCallbacks = {
     appendMessage: (message) => setMessages((current) => [...current, message]),
@@ -85,24 +102,53 @@ export default function App() {
     markActor: () => undefined,
   }
 
+  const stop = () => {
+    abortRef.current?.abort()
+    abortRef.current = null
+    finishApproval(false)
+    setStatus("ready")
+  }
+
   const send = async (text: string) => {
-    if (status === "submitted" || status === "streaming") return
+    if (agentActing.current) return
     const prior = messagesRef.current
+    const id = ++runId.current
+    const controller = new AbortController()
+    abortRef.current = controller
     setMessages((current) => [...current, userMessage(text)])
     agentActing.current = true
     try {
       if (live) {
-        await runLive(text, prior, callbacks)
+        await runLive(text, prior, callbacks, controller.signal)
         return
       }
       const script = matchScript(text)
       if (!script) {
-        await runUnknown(callbacks)
+        await runUnknown(callbacks, controller.signal)
         return
       }
-      await runScripted(script, callbacks)
+      await runScripted(script, callbacks, 700, controller.signal)
+    } catch (error) {
+      if (isAbortError(error) || controller.signal.aborted) {
+        if (runId.current === id) {
+          setMessages((current) => [
+            ...current,
+            {
+              id: `assistant-stop-${crypto.randomUUID()}`,
+              role: "assistant",
+              parts: [{ type: "text", text: "Stopped." }],
+            },
+          ])
+        }
+        return
+      }
+      throw error
     } finally {
-      agentActing.current = false
+      if (runId.current === id) {
+        agentActing.current = false
+        abortRef.current = null
+        setStatus("ready")
+      }
     }
   }
 
@@ -154,7 +200,7 @@ export default function App() {
               }
               onSave={() => {
                 setDesk((current) => ({ ...current, saved: true }))
-                if (!agentActing.current) {
+                if (!applyingAgent.current) {
                   markPerson("Save changes", "unsaved", "saved")
                 }
                 toast("Changes saved")
@@ -167,7 +213,7 @@ export default function App() {
               onSend={(text) => {
                 void send(text)
               }}
-              onStop={() => setStatus("ready")}
+              onStop={stop}
             />
           </div>
         </div>

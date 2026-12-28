@@ -7,10 +7,22 @@ interface ChatMessage {
   content: string
 }
 
+interface ToolCallRecord {
+  id: string
+  name: string
+  arguments: unknown
+}
+
 interface ToolResult {
   id: string
   name: string
+  arguments: unknown
   output: unknown
+}
+
+interface ToolTurn {
+  toolCalls: ToolCallRecord[]
+  results: ToolResult[]
 }
 
 function readBody(req: IncomingMessage): Promise<string> {
@@ -49,7 +61,7 @@ function pageTools() {
     }))
 }
 
-async function complete(messages: ChatMessage[], toolResults: ToolResult[]) {
+async function complete(messages: ChatMessage[], turns: ToolTurn[]) {
   const auth = liveKey()
   if (!auth) {
     return { error: "No model key is set." }
@@ -76,17 +88,20 @@ async function complete(messages: ChatMessage[], toolResults: ToolResult[]) {
     })),
   ]
 
-  if (toolResults.length > 0) {
+  for (const turn of turns) {
     payloadMessages.push({
       role: "assistant",
       content: null,
-      tool_calls: toolResults.map((result) => ({
-        id: result.id,
+      tool_calls: turn.toolCalls.map((call) => ({
+        id: call.id,
         type: "function",
-        function: { name: result.name, arguments: "{}" },
+        function: {
+          name: call.name,
+          arguments: JSON.stringify(call.arguments ?? {}),
+        },
       })),
     })
-    for (const result of toolResults) {
+    for (const result of turn.results) {
       payloadMessages.push({
         role: "tool",
         tool_call_id: result.id,
@@ -147,9 +162,9 @@ async function handle(req: IncomingMessage, res: ServerResponse, next: () => voi
     try {
       const body = JSON.parse(await readBody(req)) as {
         messages?: ChatMessage[]
-        toolResults?: ToolResult[]
+        turns?: ToolTurn[]
       }
-      const result = await complete(body.messages ?? [], body.toolResults ?? [])
+      const result = await complete(body.messages ?? [], body.turns ?? [])
       sendJson(res, 200, result)
     } catch {
       sendJson(res, 500, { error: "Live model request failed." })
