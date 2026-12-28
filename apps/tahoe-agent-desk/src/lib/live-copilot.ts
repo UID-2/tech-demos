@@ -1,6 +1,6 @@
 import type { UIMessage } from "ai"
 import { agent, withAgentApply } from "../agent-bridge"
-import type { CopilotCallbacks } from "./copilot"
+import { throwIfAborted, type CopilotCallbacks } from "./copilot"
 
 interface LiveToolCall {
   id: string
@@ -68,6 +68,7 @@ async function postTurn(body: unknown, signal?: AbortSignal): Promise<LiveTurn> 
 }
 
 async function runTool(call: LiveToolCall, signal?: AbortSignal): Promise<unknown> {
+  throwIfAborted(signal)
   switch (call.name) {
     case "snapshot":
       return agent.snapshot()
@@ -121,7 +122,9 @@ export async function runLive(
   const turns: LiveTurnRecord[] = []
 
   for (let turn = 0; turn < 8; turn += 1) {
+    throwIfAborted(signal)
     const result = await postTurn({ messages: transcript, turns }, signal)
+    throwIfAborted(signal)
     if (result.error) {
       callbacks.updateMessage(reply.id, (message) => ({
         ...message,
@@ -134,6 +137,7 @@ export async function runLive(
     if (result.toolCalls && result.toolCalls.length > 0) {
       const record: LiveTurnRecord = { toolCalls: result.toolCalls, results: [] }
       for (const call of result.toolCalls) {
+        throwIfAborted(signal)
         callbacks.updateMessage(reply.id, (message) => ({
           ...message,
           parts: [
@@ -148,6 +152,7 @@ export async function runLive(
           ],
         }))
         const output = await runTool(call, signal)
+        throwIfAborted(signal)
         record.results.push({
           id: call.id,
           name: call.name,

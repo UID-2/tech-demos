@@ -50,6 +50,12 @@ export function isAbortError(error: unknown) {
   return error instanceof DOMException && error.name === "AbortError"
 }
 
+export function throwIfAborted(signal?: AbortSignal) {
+  if (signal?.aborted) {
+    throw signal.reason ?? new DOMException("Stopped", "AbortError")
+  }
+}
+
 function nextId(prefix: string) {
   return `${prefix}-${crypto.randomUUID()}`
 }
@@ -205,6 +211,7 @@ export async function runScripted(
     const result = await withAgentApply(() =>
       agent.act({ steps: [step] }, { signal }),
     )
+    throwIfAborted(signal)
     callbacks.updateMessage(reply.id, (message) => ({
       ...message,
       parts: message.parts.map((part) =>
