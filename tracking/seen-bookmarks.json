@@ -1,5 +1,12 @@
 {
-  "proposed": [],
+  "proposed": [
+    {
+      "id": "2137563220441190402",
+      "title": "NodeHQ (TylerScott4499) — open-source Tailscale tailnet dashboard (live machine status, browser terminal, mesh map, Wake-on-LAN); part of the bubbling Tailscale-dashboard trend",
+      "url": "https://x.com/TylerScott4499/status/2137563220441190402",
+      "date": "2026-12-29"
+    }
+  ],
   "approved": [
     {
       "id": "2136941203300212798",
