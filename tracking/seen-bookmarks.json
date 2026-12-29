@@ -1,23 +1,6 @@
 {
   "proposed": [],
-  "approved": [
-    {
-      "id": "2136941203300212798",
-      "title": "Tahoe UI (bravohenry/tahoeui) — MIT-licensed React design system on Vercel Labs UI SDK + AI SDK, components humans and agents operate together",
-      "url": "https://x.com/z1hanhuang/status/2136941203300212798",
-      "date": "2026-12-28",
-      "approved_date": "2026-12-28",
-      "app": "apps/tahoe-agent-desk"
-    },
-    {
-      "id": "2137563220441190402",
-      "title": "NodeHQ (TylerScott4499) — open-source Tailscale tailnet dashboard (live machine status, browser terminal, mesh map, Wake-on-LAN); part of the bubbling Tailscale-dashboard trend",
-      "url": "https://x.com/TylerScott4499/status/2137563220441190402",
-      "date": "2026-12-29",
-      "approved_date": "2026-12-29",
-      "app": "apps/tailnet-hq"
-    }
-  ],
+  "approved": [],
   "built": [
     {
       "id": "2130316384693547288",
@@ -138,6 +121,26 @@
       "built_date": "2026-12-26",
       "app": "apps/liquid-glass-v4",
       "pr": "https://github.com/UID-2/tech-demos/pull/12"
+    },
+    {
+      "id": "2136941203300212798",
+      "title": "Tahoe UI (bravohenry/tahoeui) — MIT-licensed React design system on Vercel Labs UI SDK + AI SDK, components humans and agents operate together",
+      "url": "https://x.com/z1hanhuang/status/2136941203300212798",
+      "date": "2026-12-28",
+      "approved_date": "2026-12-28",
+      "app": "apps/tahoe-agent-desk",
+      "built_date": "2026-12-29",
+      "pr": "https://github.com/UID-2/tech-demos/pull/13"
+    },
+    {
+      "id": "2137563220441190402",
+      "title": "NodeHQ (TylerScott4499) — open-source Tailscale tailnet dashboard (live machine status, browser terminal, mesh map, Wake-on-LAN); part of the bubbling Tailscale-dashboard trend",
+      "url": "https://x.com/TylerScott4499/status/2137563220441190402",
+      "date": "2026-12-29",
+      "approved_date": "2026-12-29",
+      "app": "apps/tailnet-hq",
+      "built_date": "2026-12-29",
+      "pr": "https://github.com/UID-2/tech-demos/pull/14"
     }
   ],
   "skipped": [
