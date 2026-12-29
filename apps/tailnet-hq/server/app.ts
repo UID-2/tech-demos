@@ -230,6 +230,10 @@ export function createDashboardApp(options: AppOptions): DashboardApp {
       }
     }
 
+    if (url.pathname.startsWith("/api/")) {
+      return json({ error: "Not found" }, 404);
+    }
+
     if (options.staticDir) {
       return serveStatic(options.staticDir, url.pathname);
     }

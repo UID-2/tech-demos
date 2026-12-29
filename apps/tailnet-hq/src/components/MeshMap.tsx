@@ -63,11 +63,10 @@ export function MeshMap({ snapshot, selectedId, onSelect }: MeshMapProps) {
   ];
   const derpPositions = new Map<string, Point>();
   derpRegions.forEach((region, index) => {
-    const side = index % 2 === 0 ? -1 : 1;
-    derpPositions.set(region, {
-      x: cx + side * 92,
-      y: cy + (index === 0 ? -36 : 48),
-    });
+    derpPositions.set(
+      region,
+      polar(cx, cy, 88, index, Math.max(derpRegions.length, 1)),
+    );
   });
 
   return (

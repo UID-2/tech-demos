@@ -7,6 +7,7 @@ import {
   createPingEngine,
   recordPingRound,
 } from "../src/lib/mock-pings.ts";
+import { dashboardApiUrl } from "../src/lib/api-url.ts";
 import { parsePingLatencyMs } from "../src/lib/ping-parse.ts";
 import type { Machine } from "../src/lib/types.ts";
 
@@ -82,6 +83,17 @@ describe("mock pings", () => {
     const nas = snapshot.nodes.find((node) => node.name === "demo-nas");
     expect(nas).toBeDefined();
     expect(snapshot.pings[nas!.id]?.length).toBe(20);
+  });
+});
+
+describe("dashboard API URL", () => {
+  test("resolves production URLs from the page directory", () => {
+    expect(dashboardApiUrl(true, "/index.html")).toBe("/api/dashboard");
+    expect(dashboardApiUrl(false, "/")).toBe("/api/dashboard");
+    expect(dashboardApiUrl(false, "/index.html")).toBe("/api/dashboard");
+    expect(dashboardApiUrl(false, "/preview")).toBe("/preview/api/dashboard");
+    expect(dashboardApiUrl(false, "/preview/")).toBe("/preview/api/dashboard");
+    expect(dashboardApiUrl(false, "/preview/index.html")).toBe("/preview/api/dashboard");
   });
 });
 

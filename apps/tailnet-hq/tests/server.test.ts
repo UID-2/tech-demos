@@ -94,6 +94,23 @@ describe("mode and safety", () => {
     app.stop();
     expect(response.status).toBe(405);
   });
+
+  test("unknown API paths return JSON 404 instead of HTML", async () => {
+    const app = createDashboardApp({
+      allowedPorts: [4318],
+      staticDir: "/tmp",
+    });
+    await app.start();
+    const response = await app.fetch(
+      new Request("http://127.0.0.1:4318/api/missing", {
+        headers: { Host: "127.0.0.1:4318" },
+      }),
+    );
+    const body = await response.json();
+    app.stop();
+    expect(response.status).toBe(404);
+    expect(body.error).toBe("Not found");
+  });
 });
 
 describe("live adapters with fakes", () => {

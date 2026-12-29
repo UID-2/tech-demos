@@ -58,9 +58,10 @@ export default function App() {
           setError(result.error);
           return;
         }
+        const firstSnapshot = latestRef.current === null;
         latestRef.current = result.snapshot;
         setError(null);
-        if (!pausedRef.current) setSnapshot(result.snapshot);
+        if (!pausedRef.current || firstSnapshot) setSnapshot(result.snapshot);
       } finally {
         inFlight.current = false;
       }
