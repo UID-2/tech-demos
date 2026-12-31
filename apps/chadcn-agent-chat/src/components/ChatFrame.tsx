@@ -38,7 +38,9 @@ export function ChatFrame({ reloadKey, openAgentChatKey }: ChatFrameProps) {
             "The vendored chadcn runtime is missing. Run bun run vendor, then reload.",
           );
         }
-        if (!cancelled) setStatus("loading");
+        if (!cancelled) {
+          setStatus((current) => (current === "ready" ? current : "loading"));
+        }
       } catch (cause) {
         if (!cancelled) {
           setStatus("error");
@@ -93,7 +95,7 @@ export function ChatFrame({ reloadKey, openAgentChatKey }: ChatFrameProps) {
             Retry
           </Button>
         </div>
-      ) : (
+      ) : status === "checking" ? null : (
         <iframe
           key={src}
           ref={iframeRef}
