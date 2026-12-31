@@ -1,12 +1,5 @@
 {
-  "proposed": [
-    {
-      "id": "2138363946339795307",
-      "title": "chadcn (jasonkneen) — MIT-licensed shadcn-style UI components in C++23/Qt 6 that render native and to the web via WASM, incl. AI chat interfaces",
-      "url": "https://x.com/jasonkneen/status/2138363946339795307",
-      "date": "2026-12-31"
-    }
-  ],
+  "proposed": [],
   "approved": [
     {
       "id": "2137957706061201774",
@@ -15,6 +8,14 @@
       "date": "2026-12-30",
       "approved_date": "2026-12-31",
       "app": "apps/astryx-composer"
+    },
+    {
+      "id": "2138363946339795307",
+      "title": "chadcn (jasonkneen) — MIT-licensed shadcn-style UI components in C++23/Qt 6 that render native and to the web via WASM, incl. AI chat interfaces",
+      "url": "https://x.com/jasonkneen/status/2138363946339795307",
+      "date": "2026-12-31",
+      "approved_date": "2026-12-31",
+      "app": "apps/chadcn-agent-chat"
     }
   ],
   "built": [
