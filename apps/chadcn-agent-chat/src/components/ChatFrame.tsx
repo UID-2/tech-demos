@@ -18,6 +18,7 @@ function frameSrc(reloadKey: number): string {
 
 export function ChatFrame({ reloadKey, openAgentChatKey }: ChatFrameProps) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const handledOpenKey = useRef(0);
   const [seenReloadKey, setSeenReloadKey] = useState(reloadKey);
   const [status, setStatus] = useState<FrameStatus>("checking");
   const [error, setError] = useState<string | null>(null);
@@ -68,9 +69,13 @@ export function ChatFrame({ reloadKey, openAgentChatKey }: ChatFrameProps) {
   }, [reloadKey]);
 
   useEffect(() => {
-    if (openAgentChatKey === 0) return;
+    if (openAgentChatKey === 0 || openAgentChatKey === handledOpenKey.current) {
+      return;
+    }
+    if (status !== "ready") return;
     const frame = iframeRef.current;
     if (!frame) return;
+    handledOpenKey.current = openAgentChatKey;
     try {
       const location = frame.contentWindow?.location;
       if (location) {
@@ -81,7 +86,7 @@ export function ChatFrame({ reloadKey, openAgentChatKey }: ChatFrameProps) {
       // Same-origin vendored frame; fall through to a full reload if needed.
     }
     if (activeSrc) frame.src = activeSrc;
-  }, [openAgentChatKey, activeSrc]);
+  }, [openAgentChatKey, status, activeSrc]);
 
   return (
     <div className="relative min-h-0 min-w-0 flex-1 bg-muted/40">
