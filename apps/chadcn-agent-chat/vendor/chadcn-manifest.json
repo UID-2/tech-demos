@@ -1,0 +1,135 @@
+{
+  "source": "vendored",
+  "upstream": {
+    "repo": "https://github.com/jasonkneen/chadcn",
+    "commit": "ce6a01bec61b8a19ac15c2c6054c6c6ef5fb2814",
+    "version": "0.1.1"
+  },
+  "files": [
+    {
+      "path": "public/chadcn/LICENSE",
+      "bytes": 1080,
+      "sha256": "8fb79390fedb90aa692b160dde00e3cc1db7f8c66c1f25c216d23477a4f2a80e",
+      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
+    },
+    {
+      "path": "public/chadcn/LICENSES/Geist-OFL.txt",
+      "bytes": 4382,
+      "sha256": "e5e56b793839774266243b8dd89c618f2962f098a2076757a5f2839c27eaaabd",
+      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
+    },
+    {
+      "path": "public/chadcn/LICENSES/chadcn-MIT.txt",
+      "bytes": 1068,
+      "sha256": "3da6cfd8398a777ed9e0129e68c84784af09c97bf3e1d71c913c08e0166e8a42",
+      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
+    },
+    {
+      "path": "public/chadcn/LICENSES/lucide-ISC.txt",
+      "bytes": 3208,
+      "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
+    },
+    {
+      "path": "public/chadcn/LICENSES/shadcn-MIT.txt",
+      "bytes": 1063,
+      "sha256": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f",
+      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
+    },
+    {
+      "path": "public/chadcn/LICENSES/tailwindcss-MIT.txt",
+      "bytes": 1071,
+      "sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985",
+      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
+    },
+    {
+      "path": "public/chadcn/LICENSES/ui-components-MIT.txt",
+      "bytes": 1072,
+      "sha256": "9e27b491d5691a1bd95708e79de23beb2962f33fe6c1ee31ab639f43009a0b20",
+      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
+    },
+    {
+      "path": "public/chadcn/LICENSES/werk-Apache-2.0.txt",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
+    },
+    {
+      "path": "public/chadcn/LICENSES/werk-notice.txt",
+      "bytes": 553,
+      "sha256": "f0c23eee550144fea1ef1a3e4cd834aa9e28f455607cd151d92ef7fbf1b5da0b",
+      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
+    },
+    {
+      "path": "public/chadcn/acp.js",
+      "bytes": 2669,
+      "sha256": "258c8f44c001d73b38113f7642c09aec3e2401cd6be7b7af8a2c3d48fe543ed2",
+      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
+    },
+    {
+      "path": "public/chadcn/app.js",
+      "bytes": 4474,
+      "sha256": "5ab4168f26c9a4d1d488f1173cfa57930ad4452d2e211842fd51af33e6d77a98",
+      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
+    },
+    {
+      "path": "public/chadcn/cpp.js",
+      "bytes": 1850,
+      "sha256": "c01cb73f8035dcfa25d542b30f703bdaa7b2902741c76768f4b9142ed68f6fba",
+      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
+    },
+    {
+      "path": "public/chadcn/demo-agent.js",
+      "bytes": 3892,
+      "sha256": "6e63ce456ab996e33abafc3020026f64fe20867a51c0e4cb04c84b2e3c45f097",
+      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
+    },
+    {
+      "path": "public/chadcn/dist/qt/qtloader.js",
+      "bytes": 13775,
+      "sha256": "a8b2aabe5b81d2e3c82c36162e42c5b09ef2bda3ab359518bb176a91d68250d8",
+      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
+    },
+    {
+      "path": "public/chadcn/dist/qt/shadcn_gallery.js",
+      "bytes": 238810,
+      "sha256": "81ae583bd7540b582e69c56d892a11a6cc0377332c63798582bc8044033bee2c",
+      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
+    },
+    {
+      "path": "public/chadcn/dist/qt/shadcn_gallery.wasm",
+      "bytes": 23619962,
+      "sha256": "269e7484a17a6d6bca51ac6b84de62f30a8a508eb8d11aa7eb513aee8a6ecd97",
+      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
+    },
+    {
+      "path": "public/chadcn/gallery.html",
+      "bytes": 5180,
+      "sha256": "e3625a8655369d896099131ed7cb8561613005ba2ca918cc801a17c15ff2d6b6",
+      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
+    },
+    {
+      "path": "public/chadcn/landing.css",
+      "bytes": 5058,
+      "sha256": "f58352ac12d1f96998c514cbb48544cbf6e298aea248e92e9de4370695bd8c57",
+      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
+    },
+    {
+      "path": "public/chadcn/layers.svg",
+      "bytes": 2057,
+      "sha256": "92a495c1b760ddf530bddac142840cb5d8f24c432a8d2451a89e7b461d87375a",
+      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
+    },
+    {
+      "path": "public/chadcn/services.js",
+      "bytes": 5036,
+      "sha256": "4eca6f8c9b363215dbb355571b33fecfb691ae144d541e2e2bb0f574244f5be6",
+      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
+    }
+  ],
+  "totalBytes": 23927617,
+  "excluded": [
+    "dist/ftlc.wasm"
+  ],
+  "license": "MIT"
+}
