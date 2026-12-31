@@ -80,7 +80,9 @@ export default function App() {
   const [liveAvailable, setLiveAvailable] = useState(false);
   const [description, setDescription] = useState("");
   const [notes, setNotes] = useState<string[]>([]);
-  const [status, setStatus] = useState<string | null>(null);
+  const [status, setStatus] = useState<
+    { kind: "warning"; message: string } | { kind: "demo"; label: string } | null
+  >(null);
   const [liveError, setLiveError] = useState(false);
   const [busy, setBusy] = useState(false);
   const initial = useMemo(() => getPreset("settings"), []);
@@ -168,11 +170,11 @@ export default function App() {
   async function generate() {
     const trimmed = description.trim();
     if (!trimmed) {
-      setStatus(strings.emptyDescription);
+      setStatus({ kind: "warning", message: strings.emptyDescription });
       return;
     }
     if (description.length > 1000) {
-      setStatus(strings.descriptionTooLong);
+      setStatus({ kind: "warning", message: strings.descriptionTooLong });
       return;
     }
     if (interpreter === "live" && liveAvailable) {
@@ -211,13 +213,13 @@ export default function App() {
   }
 
   function onDraftChange(value: string) {
+    invalidateLiveRequest();
     setDraft(value);
     const result = parseAndValidate(value);
     if (!result.ok) {
       setDraftError({ path: result.path, message: result.message });
       return;
     }
-    invalidateLiveRequest();
     setDraftError(null);
     setSpec(result.spec);
   }
@@ -300,8 +302,8 @@ export default function App() {
                 width="100%"
               />
             </div>
-            {status && !status.startsWith(strings.demoAction) ? (
-              <Banner status="warning" title={status} collapsible={false} />
+            {status?.kind === "warning" ? (
+              <Banner status="warning" title={status.message} collapsible={false} />
             ) : null}
             {liveError ? (
               <Banner
@@ -369,7 +371,7 @@ export default function App() {
                   locale={locale}
                   resetKey={resetKey}
                   previewWidth={previewWidth}
-                  onAction={(label) => setStatus(`${strings.demoAction}: ${label}`)}
+                  onAction={(label) => setStatus({ kind: "demo", label })}
                 />
               </div>
             </VStack>
@@ -391,8 +393,12 @@ export default function App() {
           </Card>
         </div>
 
-        {status?.startsWith(strings.demoAction) ? (
-          <Banner status="success" title={status} collapsible={false} />
+        {status?.kind === "demo" ? (
+          <Banner
+            status="success"
+            title={`${strings.demoAction}: ${status.label}`}
+            collapsible={false}
+          />
         ) : null}
 
         <Catalog
@@ -403,11 +409,11 @@ export default function App() {
           previewWidth={previewWidth}
           onQuery={setQuery}
           onCategory={setCategory}
-          onAction={(label) => setStatus(`${strings.demoAction}: ${label}`)}
+          onAction={(label) => setStatus({ kind: "demo", label })}
           onInsert={(name) => {
             const result = insertSample(spec, CATALOG_SAMPLES[name]);
             if (!result.ok) {
-              setStatus(result.message);
+              setStatus({ kind: "warning", message: result.message });
               return;
             }
             invalidateLiveRequest();
