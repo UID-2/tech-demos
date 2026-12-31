@@ -1,19 +1,22 @@
 {
   "proposed": [
     {
-      "id": "2137957706061201774",
-      "title": "Astryx (Meta) — open-source AI-native design system",
-      "url": "https://x.com/MetaOpenSource/status/2137957706061201774",
-      "date": "2026-12-30"
-    },
-    {
       "id": "2138363946339795307",
       "title": "chadcn (jasonkneen) — MIT-licensed shadcn-style UI components in C++23/Qt 6 that render native and to the web via WASM, incl. AI chat interfaces",
       "url": "https://x.com/jasonkneen/status/2138363946339795307",
       "date": "2026-12-31"
     }
   ],
-  "approved": [],
+  "approved": [
+    {
+      "id": "2137957706061201774",
+      "title": "Astryx (Meta) — open-source AI-native design system",
+      "url": "https://x.com/MetaOpenSource/status/2137957706061201774",
+      "date": "2026-12-30",
+      "approved_date": "2026-12-31",
+      "app": "apps/astryx-composer"
+    }
+  ],
   "built": [
     {
       "id": "2130316384693547288",
