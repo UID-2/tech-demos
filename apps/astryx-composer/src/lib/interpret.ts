@@ -1,5 +1,6 @@
 import { t } from "./i18n.ts";
 import { buildPricingSpec, getPreset, starterSpec } from "./presets.ts";
+import { MAX_TEXT_LENGTH } from "./validate.ts";
 import {
   cloneJson,
   type InterpretResult,
@@ -94,16 +95,13 @@ export function matchesKeyword(haystack: string, keyword: string): boolean {
   if (isUnspacedScript(needle) || isUnspacedScript(haystack)) {
     return haystack.includes(needle);
   }
-  if (needle.includes(" ")) {
-    return haystack.includes(needle);
-  }
   const pattern = new RegExp(`(?:^|[^\\p{L}\\p{N}])${escapeRegExp(needle)}(?:$|[^\\p{L}\\p{N}])`, "u");
   return pattern.test(haystack);
 }
 
 function firstIndex(haystack: string, keyword: string): number {
   const needle = normalizeForMatch(keyword);
-  if (isUnspacedScript(needle) || needle.includes(" ")) {
+  if (isUnspacedScript(needle)) {
     return haystack.indexOf(needle);
   }
   const pattern = new RegExp(`(?:^|[^\\p{L}\\p{N}])(${escapeRegExp(needle)})(?:$|[^\\p{L}\\p{N}])`, "u");
@@ -115,7 +113,7 @@ function extractQuotedTitle(original: string): string | null {
   const patterns = [/"([^"]+)"/, /“([^”]+)”/, /«([^»]+)»/];
   for (const pattern of patterns) {
     const match = pattern.exec(original);
-    if (match?.[1]?.trim()) return match[1].trim();
+    if (match?.[1]?.trim()) return match[1].trim().slice(0, MAX_TEXT_LENGTH);
   }
   return null;
 }
@@ -152,9 +150,10 @@ function uniqueId(base: string, ids: Set<string>): string {
 }
 
 function applyTitle(spec: LayoutSpec, title: string): void {
-  spec.title = title;
+  const clipped = title.slice(0, MAX_TEXT_LENGTH);
+  spec.title = clipped;
   const heading = findFirstHeading(spec.root);
-  if (heading) heading.props.text = title;
+  if (heading) heading.props.text = clipped;
 }
 
 function applyCompact(spec: LayoutSpec): void {
@@ -170,7 +169,7 @@ function applyCompact(spec: LayoutSpec): void {
 
 function pricingCount(normalized: string): 1 | 2 | 3 | null {
   const counted = normalized.match(
-    /(?:^|[^\p{L}\p{N}])([123]|one|two|three|un|une|deux|trois|uno|dos|tres)\s+(cards?|plans?|tiers?|cartes?|tarjetas?)(?:$|[^\p{L}\p{N}])/u,
+    /(?:^|[^\p{L}\p{N}])([123]|one|two|three|un|une|deux|trois|uno|dos|tres)(?:\s+\p{L}+){0,3}\s+(cards?|plans?|tiers?|cartes?|tarjetas?)(?:$|[^\p{L}\p{N}])/u,
   );
   if (counted) {
     const token = counted[1];

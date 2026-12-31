@@ -296,11 +296,11 @@ export function Renderer({
 
   useEffect(() => {
     setControls((current) => {
-      const next = { ...current };
       const defaults: ControlState = {};
       initialControls(spec.root, defaults);
+      const next: ControlState = {};
       for (const [id, value] of Object.entries(defaults)) {
-        if (!(id in next)) next[id] = value;
+        next[id] = id in current ? current[id]! : value;
       }
       return next;
     });

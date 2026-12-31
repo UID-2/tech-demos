@@ -4,6 +4,7 @@ import { getPreset, listPresets } from "../src/lib/presets.ts";
 import { resolveLocalizedText } from "../src/lib/i18n.ts";
 import { insertSample } from "../src/lib/insert.ts";
 import { CATALOG_SAMPLES } from "../src/lib/catalog.ts";
+import { validateSpec } from "../src/lib/validate.ts";
 
 function titleOf(description: string, locale: "en" | "fr-FR" | "es-ES" | "ar-SA" = "en") {
   const result = interpret(description, locale);
@@ -20,6 +21,7 @@ describe("scripted interpreter", () => {
     expect(titleOf("please sign in")).toBe("Sign in");
     expect(titleOf("project dashboard")).toBe("Project dashboard");
     expect(titleOf("account settings")).toBe("Account settings");
+    expect(titleOf("design in progress")).toBe("Project dashboard");
   });
 
   test("handles non-English keywords", () => {
@@ -39,6 +41,15 @@ describe("scripted interpreter", () => {
     const three = interpret("pricing cards", "en");
     const gridThree = three.spec.root.children?.find((node) => node.component === "Grid");
     expect(gridThree?.children?.length).toBe(3);
+    const two = interpret("two pricing cards", "en");
+    const gridTwo = two.spec.root.children?.find((node) => node.component === "Grid");
+    expect(gridTwo?.children?.length).toBe(2);
+    const twoPlans = interpret("2 pricing plans", "en");
+    const gridPlans = twoPlans.spec.root.children?.find((node) => node.component === "Grid");
+    expect(gridPlans?.children?.length).toBe(2);
+    const longTitle = interpret(`settings "${"A".repeat(600)}"`, "en");
+    expect(typeof longTitle.spec.title === "string" ? longTitle.spec.title.length : 0).toBe(500);
+    expect(validateSpec(longTitle.spec).ok).toBe(true);
     const settings = interpret("settings with phone language newsletter", "en");
     const json = JSON.stringify(settings.spec);
     expect(json.includes("phone")).toBe(true);

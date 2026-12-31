@@ -155,8 +155,13 @@ export default function App() {
     if (resetControls) setResetKey(`${Date.now()}`);
   }
 
-  function loadPreset(id: PresetId) {
+  function invalidateLiveRequest() {
     generateRequest.current += 1;
+    setBusy(false);
+  }
+
+  function loadPreset(id: PresetId) {
+    invalidateLiveRequest();
     applySpec(getPreset(id), [], true);
   }
 
@@ -200,6 +205,7 @@ export default function App() {
       }
       return;
     }
+    invalidateLiveRequest();
     const result = interpret(trimmed, locale);
     applySpec(result.spec, result.notes, true);
   }
@@ -211,6 +217,7 @@ export default function App() {
       setDraftError({ path: result.path, message: result.message });
       return;
     }
+    invalidateLiveRequest();
     setDraftError(null);
     setSpec(result.spec);
   }
@@ -293,7 +300,7 @@ export default function App() {
                 width="100%"
               />
             </div>
-            {status ? (
+            {status && !status.startsWith(strings.demoAction) ? (
               <Banner status="warning" title={status} collapsible={false} />
             ) : null}
             {liveError ? (
@@ -308,6 +315,7 @@ export default function App() {
                     onClick={() => {
                       setInterpreter("scripted");
                       setLiveError(false);
+                      invalidateLiveRequest();
                       const result = interpret(description.trim(), locale);
                       applySpec(result.spec, result.notes, true);
                     }}
@@ -374,6 +382,7 @@ export default function App() {
               errorMessage={draftError?.message ?? null}
               onChange={onDraftChange}
               onReset={() => {
+                invalidateLiveRequest();
                 setDraft(pretty(generated));
                 setSpec(cloneJson(generated));
                 setDraftError(null);
@@ -401,6 +410,7 @@ export default function App() {
               setStatus(result.message);
               return;
             }
+            invalidateLiveRequest();
             setSpec(result.spec);
             setGenerated(cloneJson(result.spec));
             setDraft(pretty(result.spec));
