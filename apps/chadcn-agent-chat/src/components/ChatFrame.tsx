@@ -18,14 +18,20 @@ function frameSrc(reloadKey: number): string {
 
 export function ChatFrame({ reloadKey, openAgentChatKey }: ChatFrameProps) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const [seenReloadKey, setSeenReloadKey] = useState(reloadKey);
   const [status, setStatus] = useState<FrameStatus>("checking");
   const [error, setError] = useState<string | null>(null);
-  const src = frameSrc(reloadKey);
+  const [activeSrc, setActiveSrc] = useState<string | null>(null);
+
+  if (reloadKey !== seenReloadKey) {
+    setSeenReloadKey(reloadKey);
+    setStatus("checking");
+    setError(null);
+    setActiveSrc(null);
+  }
 
   useEffect(() => {
     let cancelled = false;
-    setStatus("checking");
-    setError(null);
 
     async function checkRuntime() {
       try {
@@ -39,10 +45,12 @@ export function ChatFrame({ reloadKey, openAgentChatKey }: ChatFrameProps) {
           );
         }
         if (!cancelled) {
-          setStatus((current) => (current === "ready" ? current : "loading"));
+          setActiveSrc(frameSrc(reloadKey));
+          setStatus("loading");
         }
       } catch (cause) {
         if (!cancelled) {
+          setActiveSrc(null);
           setStatus("error");
           setError(
             cause instanceof Error
@@ -72,8 +80,8 @@ export function ChatFrame({ reloadKey, openAgentChatKey }: ChatFrameProps) {
     } catch {
       // Same-origin vendored frame; fall through to a full reload if needed.
     }
-    frame.src = frameSrc(reloadKey);
-  }, [openAgentChatKey, reloadKey]);
+    if (activeSrc) frame.src = activeSrc;
+  }, [openAgentChatKey, activeSrc]);
 
   return (
     <div className="relative min-h-0 min-w-0 flex-1 bg-muted/40">
@@ -95,12 +103,12 @@ export function ChatFrame({ reloadKey, openAgentChatKey }: ChatFrameProps) {
             Retry
           </Button>
         </div>
-      ) : status === "checking" ? null : (
+      ) : activeSrc ? (
         <iframe
-          key={src}
+          key={activeSrc}
           ref={iframeRef}
           title="chadcn Agent Chat"
-          src={src}
+          src={activeSrc}
           className="h-full w-full border-0 bg-background"
           onLoad={() => {
             setStatus("ready");
@@ -110,7 +118,7 @@ export function ChatFrame({ reloadKey, openAgentChatKey }: ChatFrameProps) {
             setError("The chadcn Agent Chat frame failed to load.");
           }}
         />
-      )}
+      ) : null}
     </div>
   );
 }
