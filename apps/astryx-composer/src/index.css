@@ -1,0 +1,37 @@
+@import '@astryxdesign/theme-neutral/fonts.css';
+@import '@astryxdesign/core/reset.css';
+@import '@astryxdesign/core/astryx.css';
+@import '@astryxdesign/theme-neutral/theme.css';
+
+body {
+  font-family: var(--font-family-body);
+}
+
+.composer-page {
+  max-inline-size: 1400px;
+  margin-inline: auto;
+}
+
+.composer-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.preview-pane {
+  min-inline-size: 0;
+}
+
+.json-editor-field textarea {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  direction: ltr;
+  text-align: start;
+  unicode-bidi: isolate;
+}
+
+@media (max-width: 960px) {
+  .composer-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
