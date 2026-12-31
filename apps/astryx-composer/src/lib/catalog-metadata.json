@@ -1,0 +1,317 @@
+[
+  {
+    "name": "VStack",
+    "category": "Layout",
+    "description": "Stack arranges items in a row or column with consistent spacing. Use the gap prop to control the space between items.",
+    "keywords": [
+      "vstack"
+    ],
+    "importPath": "@astryxdesign/core/VStack",
+    "allowedProps": [
+      "gap",
+      "padding",
+      "align"
+    ]
+  },
+  {
+    "name": "HStack",
+    "category": "Layout",
+    "description": "Stack arranges items in a row or column with consistent spacing. Use the gap prop to control the space between items.",
+    "keywords": [
+      "hstack"
+    ],
+    "importPath": "@astryxdesign/core/HStack",
+    "allowedProps": [
+      "gap",
+      "padding",
+      "align"
+    ]
+  },
+  {
+    "name": "Grid",
+    "category": "Layout",
+    "description": "A CSS grid layout container for arranging children in rows and columns. Use Grid for card galleries, dashboards, and any multi-column layout. For columns that reflow on small screens, use `columns={{minWidth, max}}`; a numeric `columns` is exactly N columns at every width and never reflows.",
+    "keywords": [
+      "grid",
+      "columns",
+      "responsive",
+      "auto-fill",
+      "auto-fit",
+      "masonry",
+      "tiles",
+      "row",
+      "col",
+      "simplegrid",
+      "responsive grid",
+      "card grid"
+    ],
+    "importPath": "@astryxdesign/core/Grid",
+    "allowedProps": [
+      "columns",
+      "gap"
+    ]
+  },
+  {
+    "name": "Card",
+    "category": "Layout",
+    "description": "Card is a bordered container for discrete, self-contained items: things you could reorder, remove, or interact with independently. It is flat by default; raise it with elevation. Cards are NOT the default layout tool. Most content groups don't need a container at all; spacing and alignment create visual grouping naturally. Only reach for a Card when items need clear interaction boundaries or visual comparison in a grid.",
+    "keywords": [
+      "card",
+      "surface",
+      "panel",
+      "container",
+      "elevated",
+      "shadow",
+      "box",
+      "paper",
+      "tile",
+      "well"
+    ],
+    "importPath": "@astryxdesign/core/Card",
+    "allowedProps": [
+      "variant",
+      "padding"
+    ]
+  },
+  {
+    "name": "Heading",
+    "category": "Content",
+    "description": "Semantic heading component that renders h1-h6 elements with themed styling, themed sizing via type scale tokens, and line-clamp truncation.",
+    "keywords": [
+      "heading"
+    ],
+    "importPath": "@astryxdesign/core/Heading",
+    "allowedProps": [
+      "text",
+      "level"
+    ]
+  },
+  {
+    "name": "Text",
+    "category": "Content",
+    "description": "Text renders styled body text and headings from the theme. Use Text with a semantic type for body copy, labels, and captions, and Heading for section titles that output the correct h1–h6 element.",
+    "keywords": [
+      "text",
+      "typography",
+      "label",
+      "paragraph",
+      "heading",
+      "caption",
+      "font",
+      "body",
+      "subtitle"
+    ],
+    "importPath": "@astryxdesign/core/Text",
+    "allowedProps": [
+      "text",
+      "type"
+    ]
+  },
+  {
+    "name": "Button",
+    "category": "Actions",
+    "description": "Button triggers an action when clicked. Use it for form submissions, confirmations, navigation, or any interaction that needs a clear call to action.",
+    "keywords": [
+      "button",
+      "btn",
+      "cta",
+      "submit",
+      "action",
+      "loading",
+      "primary",
+      "secondary",
+      "ghost",
+      "destructive",
+      "danger"
+    ],
+    "importPath": "@astryxdesign/core/Button",
+    "allowedProps": [
+      "label",
+      "variant"
+    ]
+  },
+  {
+    "name": "TextInput",
+    "category": "Forms",
+    "description": "TextInput collects short-form text like names, emails, or search queries. Use it for single-line values where the expected input is brief. Pair it with validation status to guide users through required or formatted fields.",
+    "keywords": [
+      "textinput",
+      "textfield",
+      "input",
+      "search",
+      "clearable",
+      "prefix",
+      "suffix",
+      "adornment",
+      "validation"
+    ],
+    "importPath": "@astryxdesign/core/TextInput",
+    "allowedProps": [
+      "label",
+      "defaultValue"
+    ]
+  },
+  {
+    "name": "TextArea",
+    "category": "Forms",
+    "description": "TextArea is a multi-line text input for collecting longer-form content like comments, descriptions, or messages. Use it when the expected input spans multiple lines. For shorter, single-line values, use TextInput.",
+    "keywords": [
+      "textarea",
+      "textfield",
+      "multiline",
+      "comment",
+      "message",
+      "autoresize",
+      "autosize",
+      "charlimit"
+    ],
+    "importPath": "@astryxdesign/core/TextArea",
+    "allowedProps": [
+      "label",
+      "defaultValue"
+    ]
+  },
+  {
+    "name": "Switch",
+    "category": "Forms",
+    "description": "A toggle control for on/off states that take effect immediately. Supports labels, descriptions, loading states, and validation. Use it for settings or preferences that apply instantly. For changes requiring a form submission, use a checkbox instead. Under a finger it moves like the iOS switch on every touch screen: a press lifts the thumb, a drag across flips it, lifting the finger commits, and a tap toggles through the browser’s click. The thumb keeps its circle and size on every device, and under a coarse pointer the invisible hit area grows toward 44 × 44 px (no taller in a list row’s end slot). A tap on another control’s visible box inside the same container as this one goes to that control, unless that control holds this one or the browser does not hit-test it (one styled `pointer-events: none`, such as a disabled Link, one in an `inert` subtree, or one inside a shadow root that does not hold this control, or inside an iframe), and a tap in empty space where hit areas overlap goes to the nearest control inside the same container as this one. With reduced motion on, a change cross-fades on a touch screen and is immediate with a mouse.",
+    "keywords": [
+      "switch",
+      "toggle",
+      "onoff",
+      "flipswitch",
+      "boolean",
+      "toggleswitch"
+    ],
+    "importPath": "@astryxdesign/core/Switch",
+    "allowedProps": [
+      "label",
+      "defaultValue"
+    ]
+  },
+  {
+    "name": "CheckboxInput",
+    "category": "Forms",
+    "description": "CheckboxInput toggles a single on/off value. Use it for settings like \"Enable notifications\", terms acceptance, or opt-in choices. For multiple checkboxes in a group, use CheckboxList instead.",
+    "keywords": [
+      "checkbox",
+      "check",
+      "toggle",
+      "tick",
+      "indeterminate",
+      "boolean",
+      "tristate"
+    ],
+    "importPath": "@astryxdesign/core/CheckboxInput",
+    "allowedProps": [
+      "label",
+      "defaultValue"
+    ]
+  },
+  {
+    "name": "Badge",
+    "category": "Feedback",
+    "description": "Badge highlights a status or category at a glance. Use it sparingly: only when a value represents a distinct state (Active, Failed) or a grouping tag (Engineering, Design). Most metadata (dates, durations, counts, descriptions) should be plain description text, not badges.",
+    "keywords": [
+      "badge",
+      "tag",
+      "chip",
+      "label",
+      "status",
+      "indicator",
+      "count",
+      "counter",
+      "pill",
+      "notification",
+      "marker"
+    ],
+    "importPath": "@astryxdesign/core/Badge",
+    "allowedProps": [
+      "label",
+      "variant"
+    ]
+  },
+  {
+    "name": "Banner",
+    "category": "Feedback",
+    "description": "Banner shows a persistent message at the top of a page or section. Use it for form errors, system updates, maintenance notices, or success confirmations that the user needs to see until they act on it.",
+    "keywords": [
+      "banner",
+      "alert",
+      "notification",
+      "callout",
+      "notice",
+      "status",
+      "message",
+      "info",
+      "warning",
+      "error",
+      "success",
+      "toast"
+    ],
+    "importPath": "@astryxdesign/core/Banner",
+    "allowedProps": [
+      "status",
+      "title",
+      "description"
+    ]
+  },
+  {
+    "name": "ProgressBar",
+    "category": "Feedback",
+    "description": "A horizontal bar showing the completion progress of a task. Use it for operations where the duration is known, or as an animated indicator when progress can't be calculated. Supports semantic color variants, value labels, and custom formatting.",
+    "keywords": [
+      "progressbar",
+      "progress",
+      "loader",
+      "loading",
+      "linear",
+      "determinate",
+      "indeterminate",
+      "meter",
+      "linearprogress"
+    ],
+    "importPath": "@astryxdesign/core/ProgressBar",
+    "allowedProps": [
+      "label",
+      "value"
+    ]
+  },
+  {
+    "name": "Avatar",
+    "category": "Content",
+    "description": "Avatar represents a person or team with a profile photo, initials, or a default icon. Use it in comment headers, contact lists, chat messages, user cards, and anywhere you need to identify someone visually.",
+    "keywords": [
+      "avatar",
+      "profile",
+      "user",
+      "photo",
+      "thumbnail",
+      "initials",
+      "gravatar",
+      "pfp",
+      "userpic"
+    ],
+    "importPath": "@astryxdesign/core/Avatar",
+    "allowedProps": [
+      "name"
+    ]
+  },
+  {
+    "name": "Divider",
+    "category": "Layout",
+    "description": "A visual separator that divides content into distinct sections. Use to create clear boundaries between groups of related content, or to demarcate interactive regions within a layout.",
+    "keywords": [
+      "divider",
+      "separator",
+      "hr",
+      "rule",
+      "line",
+      "border",
+      "spacer",
+      "horizontal rule"
+    ],
+    "importPath": "@astryxdesign/core/Divider",
+    "allowedProps": []
+  }
+]

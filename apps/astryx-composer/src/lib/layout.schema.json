@@ -1,0 +1,354 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://astryx-composer.local/layout.schema.json",
+  "title": "Astryx Composer layout spec",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "title", "root"],
+  "properties": {
+    "version": { "const": 1 },
+    "title": { "$ref": "#/$defs/localizedText" },
+    "root": { "$ref": "#/$defs/node" }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,39}$"
+    },
+    "spacing": {
+      "enum": [0, 1, 2, 3, 4, 5, 6, 8, 10]
+    },
+    "align": {
+      "enum": ["start", "center", "end", "stretch"]
+    },
+    "localizedText": {
+      "oneOf": [
+        { "type": "string", "maxLength": 500 },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["en"],
+          "properties": {
+            "en": { "type": "string", "maxLength": 500 },
+            "fr-FR": { "type": "string", "maxLength": 500 },
+            "es-ES": { "type": "string", "maxLength": 500 },
+            "ar-SA": { "type": "string", "maxLength": 500 }
+          }
+        }
+      ]
+    },
+    "children": {
+      "type": "array",
+      "maxItems": 30,
+      "items": { "$ref": "#/$defs/node" }
+    },
+    "node": {
+      "oneOf": [
+        { "$ref": "#/$defs/vstack" },
+        { "$ref": "#/$defs/hstack" },
+        { "$ref": "#/$defs/grid" },
+        { "$ref": "#/$defs/card" },
+        { "$ref": "#/$defs/heading" },
+        { "$ref": "#/$defs/text" },
+        { "$ref": "#/$defs/button" },
+        { "$ref": "#/$defs/textInput" },
+        { "$ref": "#/$defs/textArea" },
+        { "$ref": "#/$defs/switch" },
+        { "$ref": "#/$defs/checkboxInput" },
+        { "$ref": "#/$defs/badge" },
+        { "$ref": "#/$defs/banner" },
+        { "$ref": "#/$defs/progressBar" },
+        { "$ref": "#/$defs/avatar" },
+        { "$ref": "#/$defs/divider" }
+      ]
+    },
+    "vstack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "component", "props"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "component": { "const": "VStack" },
+        "props": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "gap": { "$ref": "#/$defs/spacing" },
+            "padding": { "$ref": "#/$defs/spacing" },
+            "align": { "$ref": "#/$defs/align" }
+          }
+        },
+        "children": { "$ref": "#/$defs/children" }
+      }
+    },
+    "hstack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "component", "props"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "component": { "const": "HStack" },
+        "props": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "gap": { "$ref": "#/$defs/spacing" },
+            "padding": { "$ref": "#/$defs/spacing" },
+            "align": { "$ref": "#/$defs/align" }
+          }
+        },
+        "children": { "$ref": "#/$defs/children" }
+      }
+    },
+    "grid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "component", "props"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "component": { "const": "Grid" },
+        "props": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "columns": { "type": "integer", "minimum": 1, "maximum": 4 },
+            "gap": { "$ref": "#/$defs/spacing" }
+          }
+        },
+        "children": { "$ref": "#/$defs/children" }
+      }
+    },
+    "card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "component", "props"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "component": { "const": "Card" },
+        "props": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "variant": {
+              "enum": ["default", "transparent", "muted", "blue", "green", "purple"]
+            },
+            "padding": { "$ref": "#/$defs/spacing" }
+          }
+        },
+        "children": { "$ref": "#/$defs/children" }
+      }
+    },
+    "heading": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "component", "props"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "component": { "const": "Heading" },
+        "props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["text", "level"],
+          "properties": {
+            "text": { "$ref": "#/$defs/localizedText" },
+            "level": { "enum": [1, 2, 3, 4] }
+          }
+        }
+      }
+    },
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "component", "props"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "component": { "const": "Text" },
+        "props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["text"],
+          "properties": {
+            "text": { "$ref": "#/$defs/localizedText" },
+            "type": { "enum": ["body", "large", "label", "supporting", "code"] }
+          }
+        }
+      }
+    },
+    "button": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "component", "props"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "component": { "const": "Button" },
+        "props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["label"],
+          "properties": {
+            "label": { "$ref": "#/$defs/localizedText" },
+            "variant": { "enum": ["primary", "secondary", "ghost", "destructive"] }
+          }
+        }
+      }
+    },
+    "textInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "component", "props"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "component": { "const": "TextInput" },
+        "props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["label"],
+          "properties": {
+            "label": { "$ref": "#/$defs/localizedText" },
+            "defaultValue": { "type": "string" }
+          }
+        }
+      }
+    },
+    "textArea": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "component", "props"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "component": { "const": "TextArea" },
+        "props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["label"],
+          "properties": {
+            "label": { "$ref": "#/$defs/localizedText" },
+            "defaultValue": { "type": "string" }
+          }
+        }
+      }
+    },
+    "switch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "component", "props"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "component": { "const": "Switch" },
+        "props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["label"],
+          "properties": {
+            "label": { "$ref": "#/$defs/localizedText" },
+            "defaultValue": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "checkboxInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "component", "props"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "component": { "const": "CheckboxInput" },
+        "props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["label"],
+          "properties": {
+            "label": { "$ref": "#/$defs/localizedText" },
+            "defaultValue": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "badge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "component", "props"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "component": { "const": "Badge" },
+        "props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["label"],
+          "properties": {
+            "label": { "$ref": "#/$defs/localizedText" },
+            "variant": { "enum": ["neutral", "info", "success", "warning", "error"] }
+          }
+        }
+      }
+    },
+    "banner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "component", "props"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "component": { "const": "Banner" },
+        "props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "title"],
+          "properties": {
+            "status": { "enum": ["info", "warning", "error", "success"] },
+            "title": { "$ref": "#/$defs/localizedText" },
+            "description": { "$ref": "#/$defs/localizedText" }
+          }
+        }
+      }
+    },
+    "progressBar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "component", "props"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "component": { "const": "ProgressBar" },
+        "props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["label", "value"],
+          "properties": {
+            "label": { "$ref": "#/$defs/localizedText" },
+            "value": { "type": "number", "minimum": 0, "maximum": 100 }
+          }
+        }
+      }
+    },
+    "avatar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "component", "props"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "component": { "const": "Avatar" },
+        "props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name"],
+          "properties": {
+            "name": { "type": "string" }
+          }
+        }
+      }
+    },
+    "divider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "component", "props"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "component": { "const": "Divider" },
+        "props": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {}
+        }
+      }
+    }
+  }
+}
