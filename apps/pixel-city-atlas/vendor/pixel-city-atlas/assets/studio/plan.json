@@ -1,0 +1,24 @@
+{
+  "engine":"studio",
+  "study":true,
+  "title":"Tidewick",
+  "seed":11476,
+  "bounds":[-2560,0,5120,3072],
+  "places":[
+    {"id":"exchange","name":"Clock Market","at":[1752,2046,4],"aim":[-35,-119],"fiction":true},
+    {"id":"garden","name":"Fountain Square","at":[1132,1170,4],"aim":[0,-48],"fiction":true},
+    {"id":"press","name":"Stationers’ Row","at":[1970,1310,4],"aim":[-50,-70],"fiction":true},
+    {"id":"landing","name":"West Pier","at":[1160,2728,22],"aim":[-15,-88],"fiction":true},
+    {"id":"dock","name":"East Pier","at":[2310,2728,22],"aim":[-15,-88],"fiction":true}
+  ],
+  "routes":[{"name":"Harbor shuttle","expected":["landing","dock"],"stops":["landing","dock"]}],
+  "checks":[
+    {"place":"exchange","zoom":2.2,"time":2,"expect":["person","car","door"]},
+    {"place":"landing","zoom":1.8,"time":4,"expect":["water","ferry","passenger"]},
+    {"place":"landing","camera":"ferry","zoom":3.2,"time":25,"expect":["water","ferry","seated","motion"]},
+    {"place":"dock","zoom":1.3,"time":38,"expect":["water","ferry"]},
+    {"place":"press","zoom":2.65,"time":8,"expect":["person","door"]},
+    {"place":"exchange","zoom":2.1,"time":10,"expect":["person","door","rider","motion"]},
+    {"place":"dock","camera":"ferry","zoom":2.84,"time":59,"expect":["water","ferry","seated","motion"]}
+  ]
+}

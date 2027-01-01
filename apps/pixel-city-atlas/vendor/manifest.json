@@ -1,0 +1,156 @@
+{
+  "repository": "https://github.com/DanisFabric/pixel-city-atlas",
+  "commit": "bd474ef161b18955574a7a60674da7ca4fe59f30",
+  "files": [
+    {
+      "upstream": "LICENSE",
+      "path": "vendor/pixel-city-atlas/LICENSE",
+      "bytes": 1073,
+      "sha256": "d946764d6cc179a6291bdb2bb2cdfff82b41a9a842c5013bea49a4eb1f692ca5"
+    },
+    {
+      "upstream": "assets/studio/art.js",
+      "path": "vendor/pixel-city-atlas/assets/studio/art.js",
+      "bytes": 327543,
+      "sha256": "18e1c760dfba0ad744f6293497b03f7edc485d55eee40bf4dd49ff589c2dcba5"
+    },
+    {
+      "upstream": "assets/studio/pixel.js",
+      "path": "vendor/pixel-city-atlas/assets/studio/pixel.js",
+      "bytes": 6832,
+      "sha256": "1d126220813b5517a1c8b34993779884f8fb4a0df180ef110a93e12d44c5526d"
+    },
+    {
+      "upstream": "assets/studio/people.js",
+      "path": "vendor/pixel-city-atlas/assets/studio/people.js",
+      "bytes": 36984,
+      "sha256": "91d8b47a7a4076c7edba3e180cd1cb7abd049a3f44772c3ca537237714ec4fb7"
+    },
+    {
+      "upstream": "assets/studio/trees.js",
+      "path": "vendor/pixel-city-atlas/assets/studio/trees.js",
+      "bytes": 7546,
+      "sha256": "ec03b4ab13f81d31192cb0e5c6c5d6069b3c4e53b06a577f5d7994e861abeee7"
+    },
+    {
+      "upstream": "assets/studio/buildings.js",
+      "path": "vendor/pixel-city-atlas/assets/studio/buildings.js",
+      "bytes": 10758,
+      "sha256": "abbbb49f6fcbeaac7cf174cb2ca920e828e71a41fd2361ceb9148d8c56b05e8f"
+    },
+    {
+      "upstream": "assets/studio/vehicles.js",
+      "path": "vendor/pixel-city-atlas/assets/studio/vehicles.js",
+      "bytes": 21975,
+      "sha256": "4961d420c685866f618c9a00bfd63fafc8153ece03ba7b141eb750759b4ac6cb"
+    },
+    {
+      "upstream": "assets/studio/streets.js",
+      "path": "vendor/pixel-city-atlas/assets/studio/streets.js",
+      "bytes": 6739,
+      "sha256": "6e44afab964ee865110f0efb2dabc9dd0c6c54fd57cc65550d0f5d0518877de4"
+    },
+    {
+      "upstream": "assets/studio/doors.js",
+      "path": "vendor/pixel-city-atlas/assets/studio/doors.js",
+      "bytes": 1674,
+      "sha256": "cdaaa66b412854b0466f1ecb4ff40035b9e7468fa66d0f7c88d208b6a6a6ee81"
+    },
+    {
+      "upstream": "assets/studio/water.js",
+      "path": "vendor/pixel-city-atlas/assets/studio/water.js",
+      "bytes": 16425,
+      "sha256": "11ad09e444a53fede0d23d084262e083b737e5ecf240d2e7d85d0b372bd60b59"
+    },
+    {
+      "upstream": "assets/studio/depth.js",
+      "path": "vendor/pixel-city-atlas/assets/studio/depth.js",
+      "bytes": 4253,
+      "sha256": "6c6aba07dcdcae52ed602b10d9092ac12d077af88cc85e194c2a7c25fa89df27"
+    },
+    {
+      "upstream": "assets/studio/wildlife.js",
+      "path": "vendor/pixel-city-atlas/assets/studio/wildlife.js",
+      "bytes": 4713,
+      "sha256": "d245d4dc83265fd145bfb3aee5c374bcd649807ec522337783353bc7ae6a14bc"
+    },
+    {
+      "upstream": "assets/studio/cruise.js",
+      "path": "vendor/pixel-city-atlas/assets/studio/cruise.js",
+      "bytes": 19271,
+      "sha256": "0e4c27f9e0e63df6aa85691fba6fcf43b4de7ea07de190b80306d2d1869b14a3"
+    },
+    {
+      "upstream": "assets/studio/spill.js",
+      "path": "vendor/pixel-city-atlas/assets/studio/spill.js",
+      "bytes": 629,
+      "sha256": "21594a5f0250773f783e2b0f1d9db935e812856dd2d126a9b0d147404f81d255"
+    },
+    {
+      "upstream": "assets/studio/district.js",
+      "path": "vendor/pixel-city-atlas/assets/studio/district.js",
+      "bytes": 5385,
+      "sha256": "a04bc4586f22a3ea276054e9bae2d646f4d239effb8268643704b3cec59368e6"
+    },
+    {
+      "upstream": "assets/studio/scene.js",
+      "path": "vendor/pixel-city-atlas/assets/studio/scene.js",
+      "bytes": 4624,
+      "sha256": "360a9327fdc14199a037a2e3bb67db3a430600b48342ccad838b4fea40158240"
+    },
+    {
+      "upstream": "assets/studio/world.js",
+      "path": "vendor/pixel-city-atlas/assets/studio/world.js",
+      "bytes": 1353,
+      "sha256": "88b6931a49dba526b7eeb02069b3cee950c1eb88b1704cbf35365ff721dd9eef"
+    },
+    {
+      "upstream": "assets/studio/engine.js",
+      "path": "vendor/pixel-city-atlas/assets/studio/engine.js",
+      "bytes": 58518,
+      "sha256": "01ab100fc7099d4adf579cdcb08b336efb0d2b7a616a0b9341f0ea551580f509"
+    },
+    {
+      "upstream": "assets/studio/routes.js",
+      "path": "vendor/pixel-city-atlas/assets/studio/routes.js",
+      "bytes": 1641,
+      "sha256": "ea428a0accb978d56a3fcf655cc1d60cfd7fe347b39bf33c3bbe2167b08261aa"
+    },
+    {
+      "upstream": "assets/studio/controls.js",
+      "path": "vendor/pixel-city-atlas/assets/studio/controls.js",
+      "bytes": 6853,
+      "sha256": "80767ded5572e5446a232a67bfc6172d9a4500fd9231c093e4def747e9f98767"
+    },
+    {
+      "upstream": "assets/studio/shell.html",
+      "path": "vendor/pixel-city-atlas/assets/studio/shell.html",
+      "bytes": 2157,
+      "sha256": "f5cdf92271d1245c64f72d40af168919e4d47259a090295e764ba7bd218d34b1"
+    },
+    {
+      "upstream": "assets/studio/plan.json",
+      "path": "vendor/pixel-city-atlas/assets/studio/plan.json",
+      "bytes": 1318,
+      "sha256": "f6b3dd6043cfa158f9611f2c1609b3a35e3bdfff1f50a1023aece2ec06d3eab4"
+    },
+    {
+      "upstream": "assets/studio/NB3-LICENSES.txt",
+      "path": "vendor/pixel-city-atlas/assets/studio/NB3-LICENSES.txt",
+      "bytes": 8934,
+      "sha256": "b10a3a1d08c63a645a5fe393edc39490a4826f4c75c8009c8e398dbb6ed95e3f"
+    },
+    {
+      "upstream": "references/cinema-plan.json",
+      "path": "vendor/pixel-city-atlas/references/cinema-plan.json",
+      "bytes": 972,
+      "sha256": "0e05f21defe9e70b59923af7aee7d35bb38093ca3c98cb6d8d3eb16ebaff6bce"
+    },
+    {
+      "upstream": "references/cinema-example.js",
+      "path": "vendor/pixel-city-atlas/references/cinema-example.js",
+      "bytes": 5009,
+      "sha256": "56ae1067601e4aa13d1b8575fd38c4a6b9ba697fd85adbf57f0d78680c48a5e7"
+    }
+  ]
+}
