@@ -1,0 +1,14 @@
+{
+ "engine":"studio","title":"Luna Street","seed":392571,"bounds":[-2048,512,4096,2560],
+ "busLabel":"LUNA","busLine":"28","street":"LUNA","avenue":"IVY",
+ "places":[
+  {"id":"luna","name":"Luna Cinema","at":[1828,1978,4],"aim":[91,-162],"fiction":true,"signature":"A crescent emblem, a red tower with four setbacks, a projecting row of golden lights and four exit doors"},
+  {"id":"exit","name":"Exit Arcade","at":[1828,2010,4],"aim":[0,-38],"fiction":true,"signature":"Moviegoers carrying popcorn file out and split into groups on the sidewalk"},
+  {"id":"vinyl","name":"Record Shop","at":[2558,2046,4],"aim":[30,-90],"fiction":true,"signature":"A dark green gable over a small shop with a gold-label record in the window"}
+ ],
+ "checks":[
+  {"place":"luna","time":2,"zoom":1.48,"expect":["person","car","door"]},
+  {"place":"exit","time":1.9,"zoom":3.4,"expect":["person","door","motion"]},
+  {"place":"vinyl","time":7,"zoom":2.3,"expect":["person","door","car"]}
+ ]
+}

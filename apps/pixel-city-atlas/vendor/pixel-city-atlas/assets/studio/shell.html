@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- Built by pixel-city-atlas -->
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pixel City Atlas</title><style>
+*{box-sizing:border-box}body{margin:0;background:#263349;color:#fff9dd;font:600 14px/1.2 system-ui;overflow:hidden}
+canvas{width:100vw;height:100dvh;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header,nav,#hint,#intro{position:fixed;background:#152637f5;border:2px solid #11202b;border-radius:12px;box-shadow:0 4px #10203440, inset 0 1px #63758a;display:flex;align-items:center;padding:5px;gap:4px;max-width:calc(100vw - 24px)}
+header{top:max(12px,env(safe-area-inset-top));left:14px}nav{bottom:max(16px,env(safe-area-inset-bottom));right:14px}
+#title{color:#ffda7a;margin:0 9px;letter-spacing:.04em;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+button,select{font:inherit;color:inherit;background:transparent;border:none;border-radius:7px;cursor:pointer;padding:0 10px;height:42px;min-width:42px}select{color:#223249;background:#fff5ce;min-width:110px;max-width:52vw}
+button:hover,button:focus-visible,button.on{background:#365269;color:#ffdf99}
+#minus,#plus{font:700 23px monospace}#hint{bottom:18px;left:16px;font-size:13px;padding:12px;pointer-events:none}
+#intro{top:50%;left:50%;transform:translate(-50%,-50%);padding:16px;color:#ffde94} [hidden]{display:none!important}
+@media(max-width:700px){nav{left:50%;right:auto;transform:translateX(-50%);width:max-content}button{padding:0 7px}#hint{display:none}header{left:12px}#title{font-size:14px}}
+</style></head><body>
+<canvas id="view" aria-label="Explore the city"></canvas>
+<header><span id="title"></span><select aria-label="Location" id="stops"></select></header>
+<nav><button id="mood">Day</button><button id="play">Pause</button><button id="follow">Follow</button>
+<button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button></nav>
+<div id="hint">Drag to explore · Tap a walker, a door or the water</div><div id="intro">Drawing streets…</div>
+<!--ATLAS-->
+</body></html>
