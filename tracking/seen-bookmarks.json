@@ -1,13 +1,15 @@
 {
-  "proposed": [
+  "proposed": [],
+  "approved": [
     {
       "id": "2138845697621495977",
       "title": "Pixel City Atlas (DanisFabric) — MIT-licensed agent skill that turns real neighborhoods into interactive isometric pixel cities",
       "url": "https://x.com/danis_fabric/status/2138845697621495977",
-      "date": "2027-01-01"
+      "date": "2027-01-01",
+      "approved_date": "2027-01-01",
+      "app": "apps/pixel-city-atlas"
     }
   ],
-  "approved": [],
   "built": [
     {
       "id": "2130316384693547288",
