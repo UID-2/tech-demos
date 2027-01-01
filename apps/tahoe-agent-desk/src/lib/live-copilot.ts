@@ -55,7 +55,7 @@ function actFailed(output: unknown): string | null {
 }
 
 async function postTurn(body: unknown, signal?: AbortSignal): Promise<LiveTurn> {
-  const response = await fetch("/api/chat", {
+  const response = await fetch(`${import.meta.env.BASE_URL}api/chat`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
@@ -92,7 +92,7 @@ async function runTool(call: LiveToolCall, signal?: AbortSignal): Promise<unknow
 
 export async function detectLiveMode(): Promise<boolean> {
   try {
-    const response = await fetch("/api/mode")
+    const response = await fetch(`${import.meta.env.BASE_URL}api/mode`)
     if (!response.ok) return false
     const data = (await response.json()) as { live?: boolean }
     return Boolean(data.live)

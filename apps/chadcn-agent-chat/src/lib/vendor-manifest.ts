@@ -19,6 +19,9 @@ export const REQUIRED_LICENSE_FILES = [
   "public/chadcn/LICENSES/ui-components-MIT.txt",
   "public/chadcn/LICENSES/werk-Apache-2.0.txt",
   "public/chadcn/LICENSES/werk-notice.txt",
+  "public/chadcn/LICENSES/LGPL-3.0.txt",
+  "public/chadcn/LICENSES/GPL-3.0.txt",
+  "public/chadcn/QT-LGPL.md",
 ] as const;
 
 export type VendorFile = {

@@ -9,5 +9,6 @@ export function downloadText(filename: string, text: string, type: string) {
 }
 
 export function apiUrl(path: string): string {
-  return new URL(path, window.location.href).toString();
+  const cleaned = path.replace(/^\//, "");
+  return new URL(cleaned, new URL(".", window.location.href)).toString();
 }

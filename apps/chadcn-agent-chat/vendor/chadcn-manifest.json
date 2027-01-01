@@ -7,60 +7,6 @@
   },
   "files": [
     {
-      "path": "public/chadcn/LICENSE",
-      "bytes": 1080,
-      "sha256": "8fb79390fedb90aa692b160dde00e3cc1db7f8c66c1f25c216d23477a4f2a80e",
-      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
-    },
-    {
-      "path": "public/chadcn/LICENSES/Geist-OFL.txt",
-      "bytes": 4382,
-      "sha256": "e5e56b793839774266243b8dd89c618f2962f098a2076757a5f2839c27eaaabd",
-      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
-    },
-    {
-      "path": "public/chadcn/LICENSES/chadcn-MIT.txt",
-      "bytes": 1068,
-      "sha256": "3da6cfd8398a777ed9e0129e68c84784af09c97bf3e1d71c913c08e0166e8a42",
-      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
-    },
-    {
-      "path": "public/chadcn/LICENSES/lucide-ISC.txt",
-      "bytes": 3208,
-      "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
-      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
-    },
-    {
-      "path": "public/chadcn/LICENSES/shadcn-MIT.txt",
-      "bytes": 1063,
-      "sha256": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f",
-      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
-    },
-    {
-      "path": "public/chadcn/LICENSES/tailwindcss-MIT.txt",
-      "bytes": 1071,
-      "sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985",
-      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
-    },
-    {
-      "path": "public/chadcn/LICENSES/ui-components-MIT.txt",
-      "bytes": 1072,
-      "sha256": "9e27b491d5691a1bd95708e79de23beb2962f33fe6c1ee31ab639f43009a0b20",
-      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
-    },
-    {
-      "path": "public/chadcn/LICENSES/werk-Apache-2.0.txt",
-      "bytes": 11357,
-      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
-      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
-    },
-    {
-      "path": "public/chadcn/LICENSES/werk-notice.txt",
-      "bytes": 553,
-      "sha256": "f0c23eee550144fea1ef1a3e4cd834aa9e28f455607cd151d92ef7fbf1b5da0b",
-      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
-    },
-    {
       "path": "public/chadcn/acp.js",
       "bytes": 2669,
       "sha256": "258c8f44c001d73b38113f7642c09aec3e2401cd6be7b7af8a2c3d48fe543ed2",
@@ -104,8 +50,8 @@
     },
     {
       "path": "public/chadcn/gallery.html",
-      "bytes": 5180,
-      "sha256": "e3625a8655369d896099131ed7cb8561613005ba2ca918cc801a17c15ff2d6b6",
+      "bytes": 6040,
+      "sha256": "2ba8d28e9041003ebde6c88f610efd35b907a4b7a79a68c4237c26d4d9a5725e",
       "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
     },
     {
@@ -121,13 +67,85 @@
       "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
     },
     {
+      "path": "public/chadcn/LICENSE",
+      "bytes": 1080,
+      "sha256": "8fb79390fedb90aa692b160dde00e3cc1db7f8c66c1f25c216d23477a4f2a80e",
+      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
+    },
+    {
+      "path": "public/chadcn/LICENSES/chadcn-MIT.txt",
+      "bytes": 1068,
+      "sha256": "3da6cfd8398a777ed9e0129e68c84784af09c97bf3e1d71c913c08e0166e8a42",
+      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
+    },
+    {
+      "path": "public/chadcn/LICENSES/Geist-OFL.txt",
+      "bytes": 4382,
+      "sha256": "e5e56b793839774266243b8dd89c618f2962f098a2076757a5f2839c27eaaabd",
+      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
+    },
+    {
+      "path": "public/chadcn/LICENSES/GPL-3.0.txt",
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "license": "Qt 6.12.0 under LGPL-3.0; see public/chadcn/QT-LGPL.md"
+    },
+    {
+      "path": "public/chadcn/LICENSES/LGPL-3.0.txt",
+      "bytes": 7652,
+      "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118",
+      "license": "Qt 6.12.0 under LGPL-3.0; see public/chadcn/QT-LGPL.md"
+    },
+    {
+      "path": "public/chadcn/LICENSES/lucide-ISC.txt",
+      "bytes": 3208,
+      "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
+    },
+    {
+      "path": "public/chadcn/LICENSES/shadcn-MIT.txt",
+      "bytes": 1063,
+      "sha256": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f",
+      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
+    },
+    {
+      "path": "public/chadcn/LICENSES/tailwindcss-MIT.txt",
+      "bytes": 1071,
+      "sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985",
+      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
+    },
+    {
+      "path": "public/chadcn/LICENSES/ui-components-MIT.txt",
+      "bytes": 1072,
+      "sha256": "9e27b491d5691a1bd95708e79de23beb2962f33fe6c1ee31ab639f43009a0b20",
+      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
+    },
+    {
+      "path": "public/chadcn/LICENSES/werk-Apache-2.0.txt",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
+    },
+    {
+      "path": "public/chadcn/LICENSES/werk-notice.txt",
+      "bytes": 553,
+      "sha256": "f0c23eee550144fea1ef1a3e4cd834aa9e28f455607cd151d92ef7fbf1b5da0b",
+      "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
+    },
+    {
+      "path": "public/chadcn/QT-LGPL.md",
+      "bytes": 1376,
+      "sha256": "7a96ce5db34df8cade06c8092b60494972298402adf1764aa8001c50f83b18a3",
+      "license": "Qt 6.12.0 under LGPL-3.0; see public/chadcn/QT-LGPL.md"
+    },
+    {
       "path": "public/chadcn/services.js",
       "bytes": 5036,
       "sha256": "4eca6f8c9b363215dbb355571b33fecfb691ae144d541e2e2bb0f574244f5be6",
       "license": "MIT (chadcn) with third-party notices in public/chadcn/LICENSES/"
     }
   ],
-  "totalBytes": 23927617,
+  "totalBytes": 23972654,
   "excluded": [
     "dist/ftlc.wasm"
   ],

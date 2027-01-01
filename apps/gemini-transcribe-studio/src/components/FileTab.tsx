@@ -21,7 +21,7 @@ import { parseVocabList } from "@/file/vocab";
 import { DEFAULT_VOCAB } from "@/mock/conversation";
 import sampleTranscript from "../mock/sample-transcript.json" with { type: "json" };
 
-const SAMPLE_AUDIO = "/samples/multi-speaker-sample.wav";
+const SAMPLE_AUDIO = `${import.meta.env.BASE_URL}samples/multi-speaker-sample.wav`;
 
 export function FileTab({ mode }: { mode: AppMode }) {
   const audioRef = useRef<HTMLAudioElement>(null);

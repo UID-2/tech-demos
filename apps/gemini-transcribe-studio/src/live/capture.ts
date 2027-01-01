@@ -4,7 +4,7 @@ export async function startMicCapture(
   const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
   const context = new AudioContext();
   await context.resume();
-  await context.audioWorklet.addModule("/worklets/capture-worklet.js");
+  await context.audioWorklet.addModule(`${import.meta.env.BASE_URL}worklets/capture-worklet.js`);
   const source = context.createMediaStreamSource(stream);
   const node = new AudioWorkletNode(context, "capture-processor");
   const mute = context.createGain();

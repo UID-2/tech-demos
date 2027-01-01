@@ -3,7 +3,11 @@
   var json = null;
   try {
     var xhr = new XMLHttpRequest();
-    xhr.open("GET", "/cli-kit/spinners.json", false);
+    var script = document.currentScript;
+    var jsonUrl = script && script.src
+      ? new URL("spinners.json", script.src).href
+      : "spinners.json";
+    xhr.open("GET", jsonUrl, false);
     xhr.send(null);
     if (xhr.status >= 200 && xhr.status < 300) {
       json = JSON.parse(xhr.responseText);
