@@ -90,6 +90,7 @@ export default function App() {
   const submitOffline = (value: string) => {
     const result = resolveOffline(value);
     if ("error" in result) {
+      requestId.current += 1;
       setStatus(result.error);
       return;
     }
@@ -146,6 +147,11 @@ export default function App() {
       setStatus("Live generation failed. You can use the offline generator.");
     } finally {
       liveInFlight.current = false;
+      setStatus((current) =>
+        current === "A live request is already running."
+          ? "The earlier live request finished. Submit again to use the live model."
+          : current,
+      );
     }
   };
 
@@ -154,10 +160,12 @@ export default function App() {
     if (useLive && liveAvailable) {
       const trimmed = query.trim();
       if (!trimmed) {
+        requestId.current += 1;
         setStatus("Enter a neighborhood or landmark.");
         return;
       }
       if (query.length > 100) {
+        requestId.current += 1;
         setStatus("Use 100 characters or fewer.");
         return;
       }
