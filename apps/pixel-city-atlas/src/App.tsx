@@ -54,6 +54,7 @@ export default function App() {
   const [sceneKey, setSceneKey] = useState(0);
   const cityRef = useRef<CityHandle | null>(null);
   const requestId = useRef(0);
+  const liveInFlight = useRef(false);
 
   const registerCity = useCallback((handle: CityHandle | null) => {
     cityRef.current = handle;
@@ -76,6 +77,7 @@ export default function App() {
   }, []);
 
   const applyResolved = (next: ResolvedScene, message: string) => {
+    requestId.current += 1;
     setResolved(next);
     setSelectedId(null);
     setFollowing(false);
@@ -101,6 +103,11 @@ export default function App() {
   };
 
   const submitLive = async (value: string) => {
+    if (liveInFlight.current) {
+      setStatus("A live request is already running.");
+      return;
+    }
+    liveInFlight.current = true;
     const id = ++requestId.current;
     setStatus("Asking the live model…");
     setLiveError(null);
@@ -137,12 +144,13 @@ export default function App() {
       if (id !== requestId.current) return;
       setLiveError("Live generation failed.");
       setStatus("Live generation failed. You can use the offline generator.");
+    } finally {
+      liveInFlight.current = false;
     }
   };
 
   const onSubmit = (event: React.FormEvent) => {
     event.preventDefault();
-    requestId.current += 1;
     if (useLive && liveAvailable) {
       const trimmed = query.trim();
       if (!trimmed) {
@@ -261,11 +269,10 @@ export default function App() {
               type="single"
               value={mood === 0 ? "day" : "dusk"}
               onValueChange={(value) => {
-                if (value === "day" || value === "dusk") {
-                  const next = value === "dusk" ? 1 : 0;
-                  setMood(next);
-                  cityRef.current?.setMood(next);
-                }
+                if (value !== "day" && value !== "dusk") return;
+                const next = value === "dusk" ? 1 : 0;
+                setMood(next);
+                cityRef.current?.setMood(next);
               }}
               variant="outline"
               size="sm"
@@ -373,6 +380,7 @@ export default function App() {
               }}
               onShop={(id) => setSelectedId(id)}
               onFollowChange={setFollowing}
+              onPausedChange={setPaused}
             />
             {!loading && status.includes("did not finish") ? (
               <div className="absolute bottom-3 left-3">

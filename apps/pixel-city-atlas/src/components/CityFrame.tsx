@@ -21,6 +21,7 @@ type CityFrameProps = {
   onError: (message: string) => void;
   onShop: (id: string) => void;
   onFollowChange: (following: boolean) => void;
+  onPausedChange: (paused: boolean) => void;
   register: (handle: CityHandle | null) => void;
 };
 
@@ -28,7 +29,12 @@ type FrameMessage = {
   source?: string;
   token?: string;
   type?: string;
-  payload?: { id?: string; name?: string; following?: string | null };
+  payload?: {
+    id?: string;
+    name?: string;
+    following?: string | null;
+    paused?: boolean;
+  };
 };
 
 export function CityFrame({
@@ -40,6 +46,7 @@ export function CityFrame({
   onError,
   onShop,
   onFollowChange,
+  onPausedChange,
   register,
 }: CityFrameProps) {
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
@@ -49,6 +56,7 @@ export function CityFrame({
   const onErrorRef = useRef(onError);
   const onShopRef = useRef(onShop);
   const onFollowChangeRef = useRef(onFollowChange);
+  const onPausedChangeRef = useRef(onPausedChange);
   const registerRef = useRef(register);
   const [srcDoc, setSrcDoc] = useState("");
   const [token, setToken] = useState("");
@@ -58,6 +66,7 @@ export function CityFrame({
   onErrorRef.current = onError;
   onShopRef.current = onShop;
   onFollowChangeRef.current = onFollowChange;
+  onPausedChangeRef.current = onPausedChange;
   registerRef.current = register;
 
   useEffect(() => {
@@ -117,7 +126,21 @@ export function CityFrame({
         onShopRef.current(data.payload.id);
       } else if (data.type === "state") {
         onFollowChangeRef.current(Boolean(data.payload?.following));
+        if (typeof data.payload?.paused === "boolean") {
+          onPausedChangeRef.current(data.payload.paused);
+        }
       }
+    };
+
+    const syncPlayback = () => {
+      const state = (
+        iframe.contentWindow as unknown as {
+          atlas?: { state: () => { following: string | null; paused: boolean } };
+        } | null
+      )?.atlas?.state();
+      if (!state) return;
+      onFollowChangeRef.current(Boolean(state.following));
+      onPausedChangeRef.current(Boolean(state.paused));
     };
 
     window.addEventListener("message", onMessage);
@@ -130,11 +153,14 @@ export function CityFrame({
         window.clearInterval(poll);
         send("mood", { mood: moodRef.current });
         onReadyRef.current();
+        syncPlayback();
       }
     }, 200);
+    const playback = window.setInterval(syncPlayback, 250);
     return () => {
       window.clearTimeout(timeout);
       window.clearInterval(poll);
+      window.clearInterval(playback);
       window.removeEventListener("message", onMessage);
       registerRef.current(null);
     };
