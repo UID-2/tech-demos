@@ -24,7 +24,6 @@ const SLUGS = [
   "pixilui-agent-states",
   "liquid-glass-v4",
   "tahoe-agent-desk",
-  "tailnet-hq",
   "astryx-composer",
   "chadcn-agent-chat",
   "pixel-city-atlas",
@@ -38,6 +37,7 @@ const EXCLUDED = [
   "cadground-drone-inspector",
   "omega-agent-team",
   "mentha-agent-ui",
+  "tailnet-hq",
 ] as const;
 
 const REQUIRED_FILES: Record<(typeof SLUGS)[number], string[]> = {
@@ -72,7 +72,6 @@ const REQUIRED_FILES: Record<(typeof SLUGS)[number], string[]> = {
   "pixilui-agent-states": ["index.html", "LICENSE", "THIRD_PARTY_NOTICES.md"],
   "liquid-glass-v4": ["index.html", "THIRD_PARTY_NOTICES.md"],
   "tahoe-agent-desk": ["index.html", "NOTICE.md", "THIRD_PARTY_NOTICES.md"],
-  "tailnet-hq": ["index.html", "THIRD_PARTY_NOTICES.md"],
   "astryx-composer": ["index.html", "THIRD_PARTY_NOTICES.md", "Figtree-OFL.txt"],
   "chadcn-agent-chat": [
     "index.html",
@@ -160,7 +159,7 @@ function landingPage(): string {
   </head>
   <body>
     <h1>tech-demos</h1>
-    <p>Static builds of 11 demos. Each link uses a trailing slash.</p>
+    <p>Static builds of 10 demos. Each link uses a trailing slash.</p>
     <ul>
 ${items}
     </ul>
@@ -255,7 +254,7 @@ function redirectsFile(): string {
 }
 
 if (SLUGS.some((slug) => (EXCLUDED as readonly string[]).includes(slug))) {
-  fail("A class C or excluded demo was included in the static build list");
+    fail("An excluded demo was included in the static build list");
 }
 
 rmSync(OUT, { recursive: true, force: true });
