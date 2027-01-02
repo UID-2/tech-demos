@@ -32,6 +32,20 @@ export function ShellHeader({
         <p className="text-xs text-muted-foreground">
           chadcn (Jason Kneen, MIT) · shadcn/ui shell · Qt 6.12.0 WebAssembly
         </p>
+        <p className="text-xs text-muted-foreground">
+          This demo uses Qt 6.12.0 under LGPL-3.0.{" "}
+          <a className="underline" href="./chadcn/QT-LGPL.md">
+            Qt license and source
+          </a>
+          {" · "}
+          <a className="underline" href="./chadcn/LICENSES/LGPL-3.0.txt">
+            LGPL-3.0
+          </a>
+          {" · "}
+          <a className="underline" href="./chadcn/LICENSES/GPL-3.0.txt">
+            GPL-3.0
+          </a>
+        </p>
       </div>
       <Tooltip>
         <TooltipTrigger asChild>

@@ -33,6 +33,17 @@
       .brand svg {
         fill: currentColor;
       }
+      .qt-lgpl-notice {
+        flex: none;
+        border-top: 1px solid var(--line, #e6e6e1);
+        background: var(--paper, #f8f8f5);
+        color: var(--muted, #575753);
+        font: 12px/1.4 system-ui, sans-serif;
+        padding: 6px 16px;
+      }
+      .qt-lgpl-notice a {
+        color: inherit;
+      }
       header {
         flex: none;
       }
@@ -188,6 +199,18 @@
         <div class="meta"><i></i> LOADING GALLERY</div>
       </div>
     </main>
+    <footer class="qt-lgpl-notice">
+      This demo uses Qt 6.12.0 under LGPL-3.0.
+      <a href="./QT-LGPL.md">Qt license, source, and rebuild</a>
+      ·
+      <a href="./LICENSES/LGPL-3.0.txt">LGPL-3.0</a>
+      ·
+      <a href="./LICENSES/GPL-3.0.txt">GPL-3.0</a>
+      ·
+      <a href="https://download.qt.io/archive/qt/6.12/6.12.0/single/">Qt 6.12.0 source</a>
+      ·
+      <a href="https://github.com/jasonkneen/chadcn/tree/ce6a01bec61b8a19ac15c2c6054c6c6ef5fb2814">chadcn ce6a01bec61b8a19ac15c2c6054c6c6ef5fb2814</a>
+    </footer>
     <script type="module" src="./app.js"></script>
   </body>
 </html>

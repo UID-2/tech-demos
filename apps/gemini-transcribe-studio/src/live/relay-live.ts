@@ -47,7 +47,8 @@ export class RelayLiveTranscriber implements LiveTranscriber {
   async start(options: LiveStartOptions): Promise<void> {
     this.statusHandler?.("connecting");
     const protocol = location.protocol === "https:" ? "wss:" : "ws:";
-    const socket = new WebSocket(`${protocol}//${location.host}/api/live`);
+    const liveUrl = new URL("api/live", new URL(import.meta.env.BASE_URL, location.href));
+    const socket = new WebSocket(`${protocol}//${liveUrl.host}${liveUrl.pathname}`);
     this.socket = socket;
     socket.addEventListener("message", (event) => {
       void this.handleMessage(event.data);

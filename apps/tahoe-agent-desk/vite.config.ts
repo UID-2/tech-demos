@@ -5,6 +5,7 @@ import { defineConfig } from "vite"
 import { liveModelPlugin } from "./server/live-plugin.ts"
 
 export default defineConfig({
+  base: "./",
   plugins: [react(), tailwindcss(), liveModelPlugin()],
   resolve: {
     alias: {

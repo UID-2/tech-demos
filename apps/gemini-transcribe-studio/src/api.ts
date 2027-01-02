@@ -7,7 +7,7 @@ export type ServerConfig = {
 
 export async function fetchServerConfig(): Promise<ServerConfig> {
   try {
-    const response = await fetch("/api/config");
+    const response = await fetch(`${import.meta.env.BASE_URL}api/config`);
     if (!response.ok) return { hasKey: false };
     const body = (await response.json()) as { hasKey?: unknown };
     return { hasKey: body.hasKey === true };
@@ -23,7 +23,7 @@ export async function requestTranscription(
   const form = new FormData();
   form.set("file", file);
   form.set("vocabulary", vocabulary.join("\n"));
-  const response = await fetch("/api/transcribe", { method: "POST", body: form });
+  const response = await fetch(`${import.meta.env.BASE_URL}api/transcribe`, { method: "POST", body: form });
   const body = (await response.json()) as { message?: string; interaction?: unknown };
   if (!response.ok) {
     throw new Error(body.message || "Transcription failed.");

@@ -1,0 +1,6 @@
+AmphionLive
+Copyright (c) 2026 AmphionLive contributors
+
+This demo implements AmphionLive's full-duplex voice protocol.
+Upstream: https://github.com/AmphionTeam/AmphionLive
+License: Apache License 2.0 (see LICENSE).
